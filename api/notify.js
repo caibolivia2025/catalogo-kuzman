@@ -12,7 +12,8 @@
 //   ALERT_CC           optional copy, comma separated
 //   ALERT_FROM         sender                                  (default: Catálogo de Audio <alertas@audio.hotpty.com>)
 
-const CATALOG = require('./_catalog.json'); // { SKU: { b: 'wh' | 'rca', name } }
+const CATALOG = require('./_catalog.json'); // { SKU: { b: 'wh' | 'rca', name, bc?, mc? } }
+const QUOTE = require('./_quote.js');       // printable quote PDF, attached to the quote alert
 
 const TZ = 'America/Panama';
 const LIMIT = 16 * 1024;
@@ -200,10 +201,11 @@ function build(ev, ctx) {
           ['Enviada por', via === 'email' ? 'Correo (la copió para enviártela)' : 'WhatsApp'],
           ['Link', ev.client ? esc(ev.client) : 'Link general'],
           ['Cuándo', esc(at)],
+          ['PDF', ctx.pdfUrl ? `<a href="${esc(ctx.pdfUrl)}" style="color:#111827;font-weight:700">Abrir para imprimir</a> · también va adjunto` : ''],
         ])}</table>`,
         tip: via === 'email'
           ? 'El cliente copió la cotización para mandártela por correo. Si no te llega pronto, escríbele.'
-          : 'El cliente te la mandó por WhatsApp desde su teléfono: búscala en tus chats.',
+          : 'El cliente te la mandó por WhatsApp desde su teléfono: búscala en tus chats. El PDF adjunto está listo para imprimir.',
       }),
       text: `Cotización de ${company}${b ? ` (${BRAND[b]})` : ''}:\n` + items.map(([s, q]) => `• ${q} × ${s} — ${CATALOG[s].name}`).join('\n') +
         `\nNombre: ${clip(f.name)}\nEmpresa: ${clip(f.company)}\nPaís: ${clip(f.country, 60)}` + (f.notes ? `\nNotas: ${clip(f.notes, 500)}` : ''),
@@ -221,7 +223,8 @@ async function email(msg) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM, to: TO, ...(CC.length ? { cc: CC } : {}), subject: msg.subject, html: msg.html, text: msg.text }),
+    body: JSON.stringify({ from: FROM, to: TO, ...(CC.length ? { cc: CC } : {}), subject: msg.subject, html: msg.html, text: msg.text,
+      ...(msg.attachments ? { attachments: msg.attachments } : {}) }),
     signal: AbortSignal.timeout(8000),
   });
   return r.ok ? 'ok' : `error ${r.status} ${(await r.text()).slice(0, 200)}`;
@@ -237,8 +240,14 @@ module.exports = async function handler(req, res) {
   const h = req.headers;
   const host = String(h['x-forwarded-host'] || h.host || '').split(',')[0].trim();
   const proto = String(h['x-forwarded-proto'] || 'https').split(',')[0].trim();
-  const msg = build(ev, { place: place(h), device: device(h['user-agent']), base: `${proto}://${host}` });
+  const base = `${proto}://${host}`;
+  const q = ev.type === 'quote' ? QUOTE.normalize(ev) : null;
+  const msg = build(ev, { place: place(h), device: device(h['user-agent']), base, pdfUrl: q ? `${base}/quote.pdf?d=${QUOTE.encode(q)}` : '' });
   if (!msg) return res.status(204).end();
+  if (q) {
+    try { msg.attachments = [{ filename: QUOTE.fileName(q), content: Buffer.from(await QUOTE.buildPdf(q)).toString('base64') }]; }
+    catch (e) { console.log(JSON.stringify({ pdf: 'error', message: e.message })); }
+  }
 
   const mail = await email(msg).catch((e) => `error ${e.message}`);
   console.log(JSON.stringify({ type: ev.type, client: ev.client || '-', mail }));

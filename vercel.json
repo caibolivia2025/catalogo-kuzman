@@ -1,8 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/quote.pdf", "destination": "/api/quote" }
+  ],
   "functions": {
-    "api/notify.js": { "maxDuration": 15 }
+    "api/notify.js": { "maxDuration": 15 },
+    "api/quote.js": { "maxDuration": 15 }
   },
   "headers": [
     { "source": "/(vid|c|img|thumbs)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },

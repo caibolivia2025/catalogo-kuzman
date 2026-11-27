@@ -562,7 +562,7 @@ const UI={
   note:'Prices are not shown in the catalog. Mr. Kuzman will reply with prices and availability for these quantities.',
   name:'Your name',company:'Company',country:'Country',choose:'Choose…',notes:'Notes (optional)',notesPh:'Delivery date, mixed container…',
   err:f=>'Please add '+f.join(', ')+'.',fName:'your name',fCompany:'company',fCountry:'country',
-  sendWa:'Send quote by WhatsApp',copy:'Copy quote to send by email',email:'Email',copied:'Copied — paste it in an email to ',copyFail:'Could not copy — use WhatsApp instead',
+  sendWa:'Send quote by WhatsApp',pdfBtn:'Download the quote (PDF)',copy:'Copy quote to send by email',email:'Email',copied:'Copied — paste it in an email to ',copyFail:'Could not copy — use WhatsApp instead',
   sentT:'Quote sent',thanks:'Thank you',sentP:'Mr. Kuzman has your request and will reply with prices, usually within 24 hours.',
   newQ:'Start a new quote',back:'Back to catalog'},
  fr:{reel:'Reel',language:'Langue',myQuote:'Mon devis',forDefault:'Catalogue revendeurs Caraïbes',preparedFor:'Préparé pour',
@@ -591,7 +591,7 @@ const UI={
   note:'Les prix ne sont pas affichés dans le catalogue. M. Kuzman vous répondra avec les prix et la disponibilité pour ces quantités.',
   name:'Votre nom',company:'Entreprise',country:'Pays',choose:'Choisir…',notes:'Remarques (facultatif)',notesPh:'Date de livraison, conteneur mixte…',
   err:f=>'Veuillez indiquer '+f.join(', ')+'.',fName:'votre nom',fCompany:'l’entreprise',fCountry:'le pays',
-  sendWa:'Envoyer le devis par WhatsApp',copy:'Copier le devis pour l’envoyer par e-mail',email:'E-mail',copied:'Copié — collez-le dans un e-mail à ',copyFail:'Copie impossible — utilisez WhatsApp',
+  sendWa:'Envoyer le devis par WhatsApp',pdfBtn:'Télécharger le devis (PDF)',copy:'Copier le devis pour l’envoyer par e-mail',email:'E-mail',copied:'Copié — collez-le dans un e-mail à ',copyFail:'Copie impossible — utilisez WhatsApp',
   sentT:'Devis envoyé',thanks:'Merci',sentP:'M. Kuzman a reçu votre demande et vous répondra avec les prix, en général sous 24 heures.',
   newQ:'Nouveau devis',back:'Retour au catalogue'},
  nl:{reel:'Reel',language:'Taal',myQuote:'Mijn offerte',forDefault:'Dealercatalogus Caribisch gebied',preparedFor:'Opgesteld voor',
@@ -620,7 +620,7 @@ const UI={
   note:'Prijzen staan niet in de catalogus. Dhr. Kuzman antwoordt met prijzen en beschikbaarheid voor deze aantallen.',
   name:'Uw naam',company:'Bedrijf',country:'Land',choose:'Kies…',notes:'Opmerkingen (optioneel)',notesPh:'Leverdatum, gemengde container…',
   err:f=>'Vul a.u.b. '+f.join(', ')+' in.',fName:'uw naam',fCompany:'het bedrijf',fCountry:'het land',
-  sendWa:'Offerte versturen via WhatsApp',copy:'Offerte kopiëren om te e-mailen',email:'E-mail',copied:'Gekopieerd — plak het in een e-mail aan ',copyFail:'Kopiëren mislukt — gebruik WhatsApp',
+  sendWa:'Offerte versturen via WhatsApp',pdfBtn:'Offerte downloaden (pdf)',copy:'Offerte kopiëren om te e-mailen',email:'E-mail',copied:'Gekopieerd — plak het in een e-mail aan ',copyFail:'Kopiëren mislukt — gebruik WhatsApp',
   sentT:'Offerte verstuurd',thanks:'Dank u',sentP:'Dhr. Kuzman heeft uw aanvraag en antwoordt met prijzen, meestal binnen 24 uur.',
   newQ:'Nieuwe offerte',back:'Terug naar de catalogus'}
 };
@@ -762,7 +762,13 @@ function heroMsg(){
 }
 function quoteText(){
   const lines=Object.entries(curCart()).map(([s,q])=>`• ${q} × ${s} — ${bySku[s].name}`).join('\n');
-  return `Hello Mr. Kuzman, I'd like a price quote for these ${BN[brand]} audio models:\n\n${lines}\n\nName: ${form.name}\nCompany: ${form.company}\nCountry: ${form.country}`+(form.notes?`\nNotes: ${form.notes}`:'')+(lang!=='en'?`\nCatalog language: ${LANG_NAME[lang]}`:'')+`\n\nSent from the ${BN[brand]} catalog`;
+  return `Hello Mr. Kuzman, I'd like a price quote for these ${BN[brand]} audio models:\n\n${lines}\n\nName: ${form.name}\nCompany: ${form.company}\nCountry: ${form.country}`+(form.notes?`\nNotes: ${form.notes}`:'')+(lang!=='en'?`\nCatalog language: ${LANG_NAME[lang]}`:'')+(CFG.api?`\n\nPrintable quote (PDF): ${quoteLink()}`:'')+`\n\nSent from the ${BN[brand]} catalog`;
+}
+/* the quote travels inside the link: /quote.pdf turns it into a printable PDF (nothing is stored) */
+function quoteLink(){
+  const q={v:1,b:brand,i:Object.entries(curCart()),n:form.name,c:form.company,k:form.country,o:form.notes,t:client,l:lang,d:new Date().toISOString()};
+  let bin=''; new TextEncoder().encode(JSON.stringify(q)).forEach(c=>bin+=String.fromCharCode(c));
+  return location.origin+'/quote.pdf?d='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 
 let cat='all';
@@ -992,7 +998,7 @@ function sent(via){
   view={k:'sent'};
   openSheet(t('sentT'),`<div class="done"><div class="ok">✓</div><h3 style="font-size:30px">${t('thanks')}${form.name?', '+esc(form.name.split(' ')[0]):''}</h3>
    <p>${t('sentP')}</p></div>
-   <button class="btn b" data-new>${t('newQ')}</button><button class="btn g" data-close>${t('back')}</button>`,'',brand);
+   ${CFG.api?`<a class="btn g" href="${esc(quoteLink())}" target="_blank" rel="noopener">${t('pdfBtn')}</a>`:''}<button class="btn b" data-new>${t('newQ')}</button><button class="btn g" data-close>${t('back')}</button>`,'',brand);
 }
 function setLang(l){
   lang=l; try{localStorage.setItem('wh-lang',l)}catch(e){}

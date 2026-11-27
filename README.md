@@ -11,13 +11,17 @@ Sin precios: el cliente arma su pedido y lo manda por WhatsApp o correo.
 | `img/`, `c/`, `vid/` | Logos, fotos y reels |
 | `thumbs/` | Miniaturas JPG para los correos de aviso |
 | `api/notify.js` | Servidor de avisos: manda un correo al Sr. Kuzman |
-| `api/_catalog.json` | Nombres de los modelos para los avisos |
+| `api/_catalog.json` | Modelos para avisos y PDF (nombre, y cuando existan: código de barras `bc` y piezas por master carton `mc`) |
+| `api/quote.js`, `api/_quote.js` | PDF imprimible de la cotización (`/quote.pdf?d=…`) |
+| `api/_assets.js` | Logos y miniaturas para el PDF (lo genera el build) |
 
 ## Avisos al Sr. Kuzman
 
 1. **Abrió el catálogo**: máximo uno cada 30 min por cliente.
 2. **Resumen de la visita**: qué modelos vio y cuáles marcó como favoritos, al salir.
-3. **Pedido de cotización**: modelos, cantidades y datos del cliente.
+3. **Pedido de cotización**: modelos, cantidades y datos del cliente, con el **PDF adjunto** listo para imprimir.
+
+El mensaje de WhatsApp del cliente también lleva el link al PDF (`/quote.pdf?d=…`): la cotización viaja dentro del link, no se guarda en ningún lado.
 
 ## Variables en Vercel (Settings → Environment Variables)
 
