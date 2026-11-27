@@ -233,6 +233,10 @@ main#catalog{min-height:calc(100vh - var(--tbh) - var(--nvh))}
 table.spec{width:100%;border-collapse:collapse;font-size:16px}
 .spec td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .spec td:first-child{color:var(--muted);width:42%}
+.bcw{display:inline-flex;flex-direction:column;align-items:center;gap:5px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:9px 10px 7px}
+.ean{display:block;width:158px;height:46px;fill:#111}
+.bcn{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#111}
+.qi .ctn{color:var(--muted);font-size:12px}
 .act{display:flex;gap:10px}
 .act .btn.b{flex:1;width:auto}
 .hb{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;padding:0}
@@ -476,60 +480,60 @@ const CFG = {
 const BRANDS=['all','wh','rca'];          /* 'all' = the portal with the two doors */
 const BN={wh:'Westinghouse',rca:'RCA'};
 const P = [
- {sku:'WBS860B',b:'wh',cat:'party',name:'8" party speaker',badge:'New',keys:['60W','8" × 2','Battery','Wireless mic'],
+ {sku:'WBS860B',bc:'7453021625487',mc:1,b:'wh',cat:'party',name:'8" party speaker',badge:'New',keys:['60W','8" × 2','Battery','Wireless mic'],
   spec:[['Power','60W'],['Drivers','8" × 2'],['Battery','Rechargeable 7.4V 4,500mAh'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB light ring']]},
- {sku:'WBS1080B',b:'wh',cat:'party',name:'10" party speaker',badge:'New',keys:['80W','10" × 2','Battery','Wireless mic'],
+ {sku:'WBS1080B',bc:'7453021625494',mc:1,b:'wh',cat:'party',name:'10" party speaker',badge:'New',keys:['80W','10" × 2','Battery','Wireless mic'],
   spec:[['Power','80W'],['Drivers','10" × 2'],['Battery','Rechargeable 11.1V 4,400mAh'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB light ring']]},
- {sku:'WBS12100B',b:'wh',cat:'party',name:'12" party speaker',badge:'New',keys:['100W','12" × 2','X-BASS','Wireless mic'],
+ {sku:'WBS12100B',bc:'7453021625500',mc:1,b:'wh',cat:'party',name:'12" party speaker',badge:'New',keys:['100W','12" × 2','X-BASS','Wireless mic'],
   spec:[['Power','100W'],['Drivers','12" × 2'],['Bass','X-BASS'],['Battery','Rechargeable 12V 7Ah'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB light ring']]},
- {sku:'WHBB6540',b:'wh',cat:'portable',name:'Portable boombox',keys:['40W','Up to 6 h battery','TWS','RGB'],
+ {sku:'WHBB6540',bc:'7453021625739',mc:1,b:'wh',cat:'portable',name:'Portable boombox',keys:['40W','Up to 6 h battery','TWS','RGB'],
   spec:[['Power','40W'],['Drivers','6.5" × 2'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Design','Carry handle, stands upright or flat'],['Karaoke','Mic input and recording'],['Lights','RGB']]},
- {sku:'WHMC60',b:'wh',cat:'mini',name:'60W mini system',keys:['60W RMS','CD','Bluetooth','110–240V'],
+ {sku:'WHMC60',bc:'7453021625548',mc:1,b:'wh',cat:'mini',name:'60W mini system',keys:['60W RMS','CD','Bluetooth','110–240V'],
   spec:[['Power','60W RMS'],['Format','3 pieces: main unit + 2 speakers'],['Drivers','5.25" × 2 + 2" × 2'],['Sources','CD, Bluetooth, USB, FM radio'],['Sound','5-mode EQ'],['Remote','Yes, bass and treble'],['Display','4-digit LED'],['Voltage','110–240V']]},
- {sku:'WHMC100',b:'wh',cat:'mini',name:'100W mini system',keys:['100W','CD','Bluetooth','110–240V'],
+ {sku:'WHMC100',bc:'7453021625555',mc:1,b:'wh',cat:'mini',name:'100W mini system',keys:['100W','CD','Bluetooth','110–240V'],
   spec:[['Power','100W'],['Format','3 pieces: main unit + 2 speakers'],['Drivers','5.25" × 2 + 2" × 2'],['Sources','CD/MP3, Bluetooth, USB, AUX, FM'],['Sound','EQ modes'],['Remote','Yes'],['Display','Backlit'],['Lights','RGB'],['Voltage','110–240V']]},
- {sku:'WHMC200',b:'wh',cat:'mini',name:'200W mini system with subwoofer',keys:['200W RMS','8" subwoofer','CD','110–240V'],
+ {sku:'WHMC200',bc:'7453021625562',mc:1,b:'wh',cat:'mini',name:'200W mini system with subwoofer',keys:['200W RMS','8" subwoofer','CD','110–240V'],
   spec:[['Power','200W RMS'],['Format','2.1, 4 pieces: main unit + 2 speakers + subwoofer'],['Subwoofer','8"'],['Drivers','2.25" + 2"'],['Sources','CD / CD-R / CD-RW, Bluetooth 5.0, USB, AUX'],['Sound','5-mode EQ'],['Remote','Yes, bass and treble'],['Display','Backlit'],['Lights','Blue'],['Voltage','110–240V']]},
- {sku:'WHMCT60',b:'wh',cat:'mini',name:'Tower mini system',badge:'New',keys:['60W','8"','CD','TWS'],
+ {sku:'WHMCT60',bc:'7453021625579',mc:1,b:'wh',cat:'mini',name:'Tower mini system',badge:'New',keys:['60W','8"','CD','TWS'],
   spec:[['Power','60W'],['Format','Single tower cabinet'],['Driver','8"'],['Sources','CD/MP3, Bluetooth, USB, AUX, FM'],['Bluetooth','Yes, with TWS pairing'],['Sound','EQ'],['Voltage','110–240V'],['Battery','No, plug-in']]},
- {sku:'WHSB60',b:'wh',cat:'soundbar',name:'30" soundbar 2.0',keys:['60W','Roku TV Ready','Bluetooth','TWS'],
+ {sku:'WHSB60',bc:'7453021623957',mc:4,b:'wh',cat:'soundbar',name:'30" soundbar 2.0',keys:['60W','Roku TV Ready','Bluetooth','TWS'],
   spec:[['Power','60W'],['Channels','2.0'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','Bluetooth, USB'],['Pairing','TWS'],['Controls','Touch panel: power, source, volume']]},
- {sku:'WHSB100SW',b:'wh',cat:'soundbar',name:'Soundbar 2.1 with wireless subwoofer',badge:'Best seller',keys:['100W','Wireless sub','Roku TV Ready','Bluetooth'],
+ {sku:'WHSB100SW',bc:'7453021623964',mc:2,b:'wh',cat:'soundbar',name:'Soundbar 2.1 with wireless subwoofer',badge:'Best seller',keys:['100W','Wireless sub','Roku TV Ready','Bluetooth'],
   spec:[['Power','100W'],['Channels','2.1'],['Subwoofer','4", wireless'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','Bluetooth, USB'],['Pairing','TWS']]},
 
- {sku:'RCTS830',b:'rca',ser:'Miami Series',cat:'party',name:'8" party speaker',keys:['8" × 1','Up to 6 h battery','LED display','Wireless mic'],
+ {sku:'RCTS830',bc:'7453021626644',mc:1,b:'rca',ser:'Miami Series',cat:'party',name:'8" party speaker',keys:['8" × 1','Up to 6 h battery','LED display','Wireless mic'],
   spec:[['Driver','8" × 1'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
- {sku:'RCTS860',b:'rca',ser:'Miami Series',cat:'party',name:'Dual 8" party speaker',keys:['8" × 2','Up to 6 h battery','LED display','Wireless mic'],
+ {sku:'RCTS860',bc:'7453021625302',mc:1,b:'rca',ser:'Miami Series',cat:'party',name:'Dual 8" party speaker',keys:['8" × 2','Up to 6 h battery','LED display','Wireless mic'],
   spec:[['Drivers','8" × 2'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
- {sku:'RCTS890',b:'rca',ser:'Miami Series',cat:'party',name:'Triple 8" party speaker',keys:['100W','8" × 3','Up to 6 h battery','Wireless mic'],
+ {sku:'RCTS890',bc:'7453021626668',mc:1,b:'rca',ser:'Miami Series',cat:'party',name:'Triple 8" party speaker',keys:['100W','8" × 3','Up to 6 h battery','Wireless mic'],
   spec:[['Power','100W'],['Drivers','8" × 3'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
- {sku:'RCTS1260',b:'rca',ser:'Miami Series',cat:'party',name:'12" party speaker',keys:['12" × 1','Up to 6 h battery','LED display','Wireless mic'],
+ {sku:'RCTS1260',bc:'7453021626651',mc:1,b:'rca',ser:'Miami Series',cat:'party',name:'12" party speaker',keys:['12" × 1','Up to 6 h battery','LED display','Wireless mic'],
   spec:[['Driver','12" × 1'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
- {sku:'RCTS12120',b:'rca',ser:'Miami Series',cat:'party',name:'Dual 12" party speaker',keys:['120W','12" × 2','Up to 6 h battery','Wireless mic'],
+ {sku:'RCTS12120',bc:'7453021625319',mc:1,b:'rca',ser:'Miami Series',cat:'party',name:'Dual 12" party speaker',keys:['120W','12" × 2','Up to 6 h battery','Wireless mic'],
   spec:[['Power','120W'],['Drivers','12" × 2'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
- {sku:'RCTS6540R',b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 6.5" party speaker',keys:['40W','6.5" × 2','Up to 6 h battery','1 wireless mic'],
+ {sku:'RCTS6540R',bc:'7453021626774',mc:1,b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 6.5" party speaker',keys:['40W','6.5" × 2','Up to 6 h battery','1 wireless mic'],
   spec:[['Power','40W'],['Drivers','6.5" × 2'],['Battery','Rechargeable 4,500mAh'],['Playtime','Up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','1 wireless mic included'],['Display','LED'],['Lights','RGB perimeter light']]},
- {sku:'RCTS860R',b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 8" party speaker',keys:['60W','8" × 2','Up to 6 h battery','2 wireless mics'],
+ {sku:'RCTS860R',bc:'7453021626781',mc:1,b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 8" party speaker',keys:['60W','8" × 2','Up to 6 h battery','2 wireless mics'],
   spec:[['Power','60W'],['Drivers','8" × 2'],['Battery','Rechargeable 5,400mAh'],['Playtime','Up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','2 wireless mics included'],['Display','LED'],['Lights','RGB perimeter light']]},
- {sku:'RCTS10100R',b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 10" party speaker',keys:['100W','10" × 2','Up to 6 h battery','2 wireless mics'],
+ {sku:'RCTS10100R',bc:'7453021626798',mc:1,b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 10" party speaker',keys:['100W','10" × 2','Up to 6 h battery','2 wireless mics'],
   spec:[['Power','100W'],['Drivers','10" × 2'],['Battery','Rechargeable 7,200mAh'],['Playtime','Up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','2 wireless mics included'],['Display','LED'],['Lights','RGB perimeter light']]},
- {sku:'RCTS10100',b:'rca',ser:'Infinito Series',cat:'party',name:'Dual 10" party speaker with spare battery',keys:['100W','10" × 2','Spare battery','Auracast'],
+ {sku:'RCTS10100',bc:'7453021627504',mc:1,b:'rca',ser:'Infinito Series',cat:'party',name:'Dual 10" party speaker with spare battery',keys:['100W','10" × 2','Spare battery','Auracast'],
   spec:[['Power','100W'],['Drivers','10" × 2, rear bass port'],['Battery','Two 11.1V 6,600mAh packs (spare included)'],['Bluetooth','Yes, with TWS pairing'],['Multi-speaker','Auracast'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB'],['Mobility','Wheels and handle']]},
- {sku:'RCSS1280',b:'rca',cat:'party',name:'Karaoke tower with smoke machine',keys:['12" × 2','Smoke machine','2 wireless mics','RGB'],
+ {sku:'RCSS1280',bc:'7453021625470',mc:1,b:'rca',cat:'party',name:'Karaoke tower with smoke machine',keys:['12" × 2','Smoke machine','2 wireless mics','RGB'],
   spec:[['Drivers','12" × 2'],['Effects','Built-in smoke machine'],['Microphone','2 wireless mics included'],['Controls','Echo and tone for the mic'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB, TF card'],['Radio','FM'],['Lights','RGB LED'],['Battery','No, plug-in']]},
- {sku:'RCBS15',b:'rca',ser:'Aura Series',cat:'portable',name:'Aura Speaker',keys:['15W','IPX6','Up to 13 h battery','Auracast'],
+ {sku:'RCBS15',bc:'7453021627665',mc:40,b:'rca',ser:'Aura Series',cat:'portable',name:'Aura Speaker',keys:['15W','IPX6','Up to 13 h battery','Auracast'],
   spec:[['Power','15W'],['Battery','Rechargeable 7.4V 2,000mAh'],['Playtime','Up to 13 hours'],['Water resistance','IPX6'],['Multi-speaker','Auracast'],['Bass','Bass Boost'],['Charging','USB-C']]},
- {sku:'RCBS90',b:'rca',ser:'Aura Series',cat:'portable',name:'Aura Set 3-in-1 speaker system',keys:['90W','3-in-1','Up to 30 h battery','IPX6'],
+ {sku:'RCBS90',bc:'7453021627658',mc:4,b:'rca',ser:'Aura Series',cat:'portable',name:'Aura Set 3-in-1 speaker system',keys:['90W','3-in-1','Up to 30 h battery','IPX6'],
   spec:[['Power','90W total'],['Format','Boombox + 2 detachable satellite speakers'],['Battery','Rechargeable 7.4V 4,500mAh + 3.7V 2,000mAh × 2'],['Playtime','Up to 30 hours'],['Water resistance','IPX6'],['Multi-speaker','Auracast'],['Bass','Bass Boost'],['Connectivity','Bluetooth, USB-C, USB-A, AUX'],['Design','Carry handle']]},
- {sku:'RCBS6560',b:'rca',cat:'portable',name:'Boombox with spare battery',keys:['60W','6.5" × 2','Spare battery','Wireless mic'],
+ {sku:'RCBS6560',bc:'7453021626804',mc:1,b:'rca',cat:'portable',name:'Boombox with spare battery',keys:['60W','6.5" × 2','Spare battery','Wireless mic'],
   spec:[['Power','60W'],['Drivers','6.5" × 2'],['Battery','Removable 7.4V 6,000mAh + spare battery'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB, mic input'],['Radio','FM'],['Microphone','Wireless mic included'],['Controls','Bass and treble, backlit'],['Lights','RGB halo']]},
- {sku:'RCMC480',b:'rca',cat:'mini',name:'480W DJ mini system',keys:['480W','HDMI ARC','DJ scratch knob','RGB'],
+ {sku:'RCMC480',bc:'7453021627634',mc:1,b:'rca',cat:'mini',name:'480W DJ mini system',keys:['480W','HDMI ARC','DJ scratch knob','RGB'],
   spec:[['Power','480W'],['Format','3 pieces: main unit + 2 speakers'],['Drivers','6.5" × 2 woofers + 3" × 2 tweeters'],['Sources','Bluetooth, USB, FM radio, HDMI ARC'],['DJ','Scratch knob and effect pads'],['Lights','RGB rings with light modes'],['Display','Backlit'],['In the box','HDMI, optical and power cables'],['Voltage','110–220V']]},
- {sku:'RCMC720',b:'rca',cat:'mini',name:'720W DJ mini system with subwoofer',keys:['720W','8" subwoofer','HDMI ARC','DJ scratch knob'],
+ {sku:'RCMC720',bc:'7453021627641',mc:1,b:'rca',cat:'mini',name:'720W DJ mini system with subwoofer',keys:['720W','8" subwoofer','HDMI ARC','DJ scratch knob'],
   spec:[['Power','720W'],['Format','4 pieces: main unit + 2 speakers + subwoofer'],['Subwoofer','8"'],['Drivers','6.5" × 2 woofers + 3" × 2 tweeters'],['Sources','Bluetooth, USB, FM radio, HDMI ARC'],['DJ','Scratch knob and effect pads'],['Lights','RGB rings with light modes'],['Display','Backlit'],['In the box','HDMI, optical and power cables'],['Voltage','110–220V']]},
- {sku:'RCSB60',b:'rca',cat:'soundbar',name:'30" soundbar 2.0',keys:['60W RMS','Roku TV Ready','HDMI ARC','Bluetooth'],
+ {sku:'RCSB60',bc:'7453021623674',mc:4,b:'rca',cat:'soundbar',name:'30" soundbar 2.0',keys:['60W RMS','Roku TV Ready','HDMI ARC','Bluetooth'],
   spec:[['Power','60W RMS (120W max)'],['Channels','2.0'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','HDMI ARC, Bluetooth, USB'],['Controls','Touch panel: 4 controls'],['In the box','Remote and wall-mount kit'],['Best for','TVs 32–43"']]},
- {sku:'RCSB100SW',b:'rca',cat:'soundbar',name:'Soundbar 2.1 with wireless subwoofer',keys:['100W RMS','Wireless sub','Roku TV Ready','HDMI eARC'],
+ {sku:'RCSB100SW',bc:'7453021623681',mc:2,b:'rca',cat:'soundbar',name:'Soundbar 2.1 with wireless subwoofer',keys:['100W RMS','Wireless sub','Roku TV Ready','HDMI eARC'],
   spec:[['Power','100W RMS (200W max)'],['Channels','2.1'],['Subwoofer','4", wireless'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','HDMI eARC, Bluetooth, USB'],['Controls','Top panel: 4 controls'],['Best for','TVs 44" and up']]}
 ];
 const CAT_KEYS=['all','party','portable','mini','soundbar'];
@@ -539,7 +543,7 @@ const UI={
  en:{reel:'Reel',language:'Language',myQuote:'My quote',forDefault:'Caribbean dealer catalog',preparedFor:'Prepared for',
   pTag:'Audio catalog · Mr. Kuzman',pDoc:'Audio Catalog · Mr. Kuzman',pTitle:'Choose a brand',
   pSub:'Explore the models, build your product selection and request a personalized quote from Mr. Kuzman.',
-  explore:'Explore',backPortal:'All brands',inQuoteN:n=>`${n} in your quote`,
+  explore:'Explore',backPortal:'All brands',inQuoteN:n=>`${n} in your quote`,barcode:'Barcode',mcLabel:'Master carton',pcs:n=>`${n} ${n===1?'pc':'pcs'} per carton`,ctnLine:(m,n)=>`${n} master ${n===1?'carton':'cartons'} × ${m} pcs`,
   h1wh:'<span>Westinghouse Audio</span> <span>Ready to sell</span> <span>in the Caribbean.</span>',
   h1rca:'<span>RCA Audio</span> <span>Ready to sell</span> <span>in the Caribbean.</span>',
   heroPwh:'Discover the latest Westinghouse Audio collection! Explore our models, build your product selection, specify quantities, and request a personalized quote directly from Mr. Kuzman.',
@@ -568,7 +572,7 @@ const UI={
  fr:{reel:'Reel',language:'Langue',myQuote:'Mon devis',forDefault:'Catalogue revendeurs Caraïbes',preparedFor:'Préparé pour',
   pTag:'Catalogue audio · M. Kuzman',pDoc:'Catalogue audio · M. Kuzman',pTitle:'Choisissez une marque',
   pSub:'Explorez les modèles, composez votre sélection et demandez un devis personnalisé à M. Kuzman.',
-  explore:'Découvrir',backPortal:'Toutes les marques',inQuoteN:n=>`${n} dans votre devis`,
+  explore:'Découvrir',backPortal:'Toutes les marques',inQuoteN:n=>`${n} dans votre devis`,barcode:'Code-barres',mcLabel:'Carton master',pcs:n=>`${n} ${n===1?'pièce':'pièces'} par carton`,ctnLine:(m,n)=>`${n} ${n===1?'carton':'cartons'} master × ${m} pièces`,
   h1wh:'<span>Westinghouse Audio</span> <span>Prêt à vendre</span> <span>dans les Caraïbes.</span>',
   h1rca:'<span>RCA Audio</span> <span>Prêt à vendre</span> <span>dans les Caraïbes.</span>',
   heroPwh:'Découvrez la toute nouvelle collection Westinghouse Audio ! Explorez nos modèles, composez votre sélection, indiquez les quantités et demandez un devis personnalisé directement à M. Kuzman.',
@@ -597,7 +601,7 @@ const UI={
  nl:{reel:'Reel',language:'Taal',myQuote:'Mijn offerte',forDefault:'Dealercatalogus Caribisch gebied',preparedFor:'Opgesteld voor',
   pTag:'Audiocatalogus · dhr. Kuzman',pDoc:'Audiocatalogus · dhr. Kuzman',pTitle:'Kies een merk',
   pSub:'Bekijk de modellen, stel uw productselectie samen en vraag een offerte op maat aan bij dhr. Kuzman.',
-  explore:'Bekijken',backPortal:'Alle merken',inQuoteN:n=>`${n} in uw offerte`,
+  explore:'Bekijken',backPortal:'Alle merken',inQuoteN:n=>`${n} in uw offerte`,barcode:'Barcode',mcLabel:'Mastercarton',pcs:n=>`${n} ${n===1?'stuk':'stuks'} per doos`,ctnLine:(m,n)=>`${n} ${n===1?'mastercarton':'mastercartons'} × ${m} stuks`,
   h1wh:'<span>Westinghouse Audio</span> <span>Klaar voor verkoop</span> <span>in de Caraïben.</span>',
   h1rca:'<span>RCA Audio</span> <span>Klaar voor verkoop</span> <span>in de Caraïben.</span>',
   heroPwh:'Ontdek de nieuwste Westinghouse Audio-collectie! Bekijk onze modellen, stel uw productselectie samen, geef de aantallen op en vraag rechtstreeks bij dhr. Kuzman een offerte op maat aan.',
@@ -744,8 +748,23 @@ function idx(p){
   if(p.ser) bits.push(p.ser,tr(p.ser));
   if(p.badge) bits.push(p.badge,tr(p.badge));
   p.keys.forEach(x=>bits.push(x,tr(x)));
+  if(p.bc) bits.push(p.bc);
   p.spec.forEach(([a,b])=>{ if(!/^No\b/.test(b)) bits.push(a,b,tr(a),tr(b)); });
   return IDX[k]=norm(bits.join(' | '));
+}
+/* master carton: quotes go up carton by carton */
+const mcOf=s=>Math.max(1,(bySku[s]&&bySku[s].mc)||1);
+const roundUp=(s,q)=>Math.ceil(Math.max(1,q)/mcOf(s))*mcOf(s);
+/* EAN-13 / UPC-A drawn as inline SVG (scannable, no library) */
+function eanSvg(code){
+  let s=String(code||'').replace(/\D/g,''); if(s.length===12) s='0'+s; if(s.length!==13) return '';
+  const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],
+    R=L.map(x=>x.replace(/./g,c=>c==='0'?'1':'0')), G=R.map(x=>[...x].reverse().join('')),
+    PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'], d=[...s].map(Number);
+  if((10-d.slice(0,12).reduce((a,x,i)=>a+x*(i%2?3:1),0)%10)%10!==d[12]) return '';
+  let bits='101'; for(let i=1;i<=6;i++) bits+=(PAR[d[0]][i-1]==='L'?L:G)[d[i]]; bits+='01010'; for(let i=7;i<=12;i++) bits+=R[d[i]]; bits+='101';
+  let r=''; for(let i=0;i<bits.length;i++) if(bits[i]==='1'){let j=i; while(bits[j+1]==='1') j++; r+=`<rect x="${i+9}" y="0" width="${j-i+1}" height="40"/>`; i=j;}
+  return `<svg class="ean" viewBox="0 0 113 40" preserveAspectRatio="none" role="img" aria-label="${s}" shape-rendering="crispEdges">${r}</svg>`;
 }
 const hit=(p,q)=>norm(q).split(/\s+/).filter(Boolean).every(w=>idx(p).includes(w));
 const units=()=>Object.values(curCart()).reduce((a,b)=>a+b,0);
@@ -761,7 +780,7 @@ function heroMsg(){
   return `Hello Mr. Kuzman, I'm looking at the ${brand==='all'?'':BN[brand]+' '}audio catalog${client?` (${client})`:''} and have a question.`+(lang!=='en'?`\n(Catalog language: ${LANG_NAME[lang]})`:'');
 }
 function quoteText(){
-  const lines=Object.entries(curCart()).map(([s,q])=>`• ${q} × ${s} — ${bySku[s].name}`).join('\n');
+  const lines=Object.entries(curCart()).map(([s,q])=>`• ${q} × ${s} — ${bySku[s].name}`+(mcOf(s)>1?` (${Math.ceil(q/mcOf(s))} master ctn × ${mcOf(s)} pcs)`:'')).join('\n');
   return `Hello Mr. Kuzman, I'd like a price quote for these ${BN[brand]} audio models:\n\n${lines}\n\nName: ${form.name}\nCompany: ${form.company}\nCountry: ${form.country}`+(form.notes?`\nNotes: ${form.notes}`:'')+(lang!=='en'?`\nCatalog language: ${LANG_NAME[lang]}`:'')+(CFG.api?`\n\nPrintable quote (PDF): ${quoteLink()}`:'')+`\n\nSent from the ${BN[brand]} catalog`;
 }
 /* the quote travels inside the link: /quote.pdf turns it into a printable PDF (nothing is stored) */
@@ -934,7 +953,9 @@ function openProduct(sku){
     </div></div>
     <div class="pinfo"><div class="ttl"><span class="cat">${esc(catLine(p))}</span><h3>${esc(tr(p.name))}</h3><span class="price">${t('priceSheet')}</span></div>
     <div class="act"><button class="btn b" data-add="${p.sku}" data-then="quote">${carts[p.b][p.sku]?t('inYour'):t('add')}</button><button class="hb" data-fav="${p.sku}" aria-pressed="${favsB[p.b].has(p.sku)}" aria-label="${t('fav1')} ${p.sku}" title="${t('fav1')}">${HEART}</button></div>
-    <table class="spec"><tbody>${p.spec.map(([k,v])=>`<tr><td>${esc(tr(k))}</td><td>${esc(tr(v))}</td></tr>`).join('')}</tbody></table></div>
+    <table class="spec"><tbody>${p.spec.map(([k,v])=>`<tr><td>${esc(tr(k))}</td><td>${esc(tr(v))}</td></tr>`).join('')}
+    ${p.mc?`<tr><td>${t('mcLabel')}</td><td>${t('pcs')(p.mc)}</td></tr>`:''}
+    ${p.bc?`<tr><td>${t('barcode')}</td><td><span class="bcw">${eanSvg(p.bc)}<span class="bcn">${p.bc}</span></span></td></tr>`:''}</tbody></table></div>
   `,'product',p.b);
   show(sku,first);
 }
@@ -968,7 +989,7 @@ function openQuote(){
   const items=Object.entries(curCart());
   if(!items.length){openSheet(t('myQuote'),`<p class="empty">${t('empty')}</p><button class="btn b" data-close>${t('browse')}</button>`,'',brand);return}
   openSheet(t('myQuote'),`
-    ${items.map(([s,q])=>`<div class="qi"><img src="${cover(bySku[s])}" alt=""><div><b>${s}</b><small>${esc(tr(bySku[s].name))}</small></div>
+    ${items.map(([s,q])=>`<div class="qi"><img src="${cover(bySku[s])}" alt=""><div><b>${s}</b><small>${esc(tr(bySku[s].name))}${mcOf(s)>1?`<br><span class="ctn">${t('ctnLine')(mcOf(s),Math.ceil(q/mcOf(s)))}</span>`:''}</small></div>
       <div class="step"><button data-dq="${s}" data-d="-1" aria-label="${t('less')}">−</button><input inputmode="numeric" data-q="${s}" value="${q}" aria-label="${t('units')} ${s}"><button data-dq="${s}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')}
     <div class="note">${t('note')}</div>
     <label class="f">${t('name')}<input id="fName" autocomplete="name" value="${esc(form.name)}"></label>
@@ -1019,11 +1040,11 @@ document.addEventListener('click',e=>{
   if(b.id==='favBtn'){setCat(cat==='fav'&&!query?'all':'fav');return}
   if(b.id==='logo'){e.preventDefault();closeSearch();scrollTo({top:0,behavior:smooth()});return}
   if(b.dataset.open){openProduct(b.dataset.open);return}
-  if(b.dataset.add){const s=b.dataset.add, c=carts[bySku[s].b];if(!c[s])c[s]=10;refresh();
+  if(b.dataset.add){const s=b.dataset.add, c=carts[bySku[s].b];if(!c[s])c[s]=roundUp(s,10);refresh();
      if(b.dataset.then==='quote'){openQuote();return}
      if(!b.closest('.sheet'))return;}
   if(b.dataset.m){show($('shTitle').textContent,b.dataset.m);return}
-  if(b.dataset.dq){const s=b.dataset.dq, c=carts[bySku[s].b];c[s]=Math.max(0,(c[s]||0)+Number(b.dataset.d));if(!c[s])delete c[s];readForm();refresh();openQuote();return}
+  if(b.dataset.dq){const s=b.dataset.dq, c=carts[bySku[s].b];c[s]=Math.max(0,(c[s]||0)+Number(b.dataset.d)*mcOf(s));if(!c[s])delete c[s];readForm();refresh();openQuote();return}
   if(b.id==='sendWa'){if(!valid()){e.preventDefault();return}syncWa();setTimeout(()=>sent('whatsapp'),400);return}
   if(b.id==='copyQ'){if(!valid())return;navigator.clipboard.writeText(quoteText()).then(()=>{b.textContent=t('copied')+CFG.email;setTimeout(()=>sent('email'),1600)},()=>{b.textContent=t('copyFail')});return}
   if('new' in b.dataset){carts[brand]={};form.notes='';refresh();closeSheet();return}
@@ -1034,7 +1055,9 @@ document.addEventListener('input',e=>{
   if(e.target.dataset.q){const s=e.target.dataset.q;const v=parseInt(e.target.value.replace(/\D/g,''),10);if(v>0)carts[bySku[s].b][s]=v;renderBar();save();syncWa();return}
   if(e.target.closest('#shBody'))syncWa();
 });
-document.addEventListener('change',e=>{if(e.target.closest('#shBody')){syncWa();$('err')&&($('err').textContent='')}});
+document.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.q){const s=e.target.dataset.q,c=carts[bySku[s].b];if(c[s]&&c[s]%mcOf(s)){c[s]=roundUp(s,c[s]);readForm();refresh();openQuote();}else syncWa();return}
+  if(e.target.closest('#shBody')){syncWa();$('err')&&($('err').textContent='')}});
 $('scrim').addEventListener('click',closeSheet);
 addEventListener('resize',()=>{clearTimeout(window.__fit);window.__fit=setTimeout(fitViewer,120)});
 document.addEventListener('keydown',e=>{

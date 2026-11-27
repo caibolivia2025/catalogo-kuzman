@@ -190,7 +190,10 @@ function build(ev, ctx) {
       html: page({
         eyebrow: 'Pedido de cotización',
         title: `<b>${esc(company)}</b> pidió cotización`,
-        body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${models(items.map(([sku, q]) => ({ sku, note: `<b>${q}</b> ${q === 1 ? 'unidad' : 'unidades'}` })), ctx.base)}
+        body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${models(items.map(([sku, q]) => {
+          const mc = CATALOG[sku].mc > 1 ? CATALOG[sku].mc : 0;
+          return { sku, note: `<b>${q}</b> ${q === 1 ? 'unidad' : 'unidades'}` + (mc ? `<br><span style="color:#6b7280;font-size:12px">${Math.ceil(q / mc)} ${Math.ceil(q / mc) === 1 ? 'caja' : 'cajas'} × ${mc}</span>` : '') };
+        }), ctx.base)}
 <tr><td></td><td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280">${items.length} ${items.length === 1 ? 'modelo' : 'modelos'}</td><td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;font-size:14px;color:#111827"><b>${units}</b> en total</td></tr></table>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:6px">${rows([
           ['Marca', b ? pill(b) : ''],

@@ -218,9 +218,9 @@ async function buildPdf(q) {
     if (hasBC && p.bc) {
       const bits = eanBits(p.bc);
       if (bits) {
-        const mw = 0.95, bh = 17;
+        const mw = 0.95, bh = 20;
         let x = colBC;
-        for (let k = 0; k < bits.length; k++) if (bits[k] === '1') page.drawRectangle({ x: x + k * mw, y: mid - 4, width: mw, height: bh, color: INK });
+        for (let k = 0; k < bits.length; k++) if (bits[k] === '1') page.drawRectangle({ x: x + k * mw, y: mid - 5, width: mw, height: bh, color: INK });
       }
       text(page, String(p.bc), colBC, mid - 13, 7.5, F, bits ? INK : MUTED);
     }
