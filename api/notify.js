@@ -4,15 +4,13 @@
 //   open     the client opened the catalog (at most once every 30 min per client)
 //   summary  what the client looked at, sent when they leave the page
 //   quote    the client sent a quote by WhatsApp or email
-// Each one becomes an email (Resend). WhatsApp (CallMeBot) is optional and off by default.
+// Each one becomes an email (Resend). WhatsApp alerts will come through JoeyBot (WhatsApp Cloud API) once its number is live.
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
 //   RESEND_API_KEY     required for email; without it alerts are skipped and the site keeps working
 //   ALERT_TO           recipients, comma separated            (default: kuzman@hotpty.com)
 //   ALERT_CC           optional copy, comma separated
 //   ALERT_FROM         sender                                  (default: Catálogo de Audio <alertas@audio.hotpty.com>)
-//   CALLMEBOT_PHONE    optional WhatsApp alerts, e.g. +50760700844
-//   CALLMEBOT_APIKEY   optional WhatsApp alerts (key that CallMeBot sends to that phone)
 
 const CATALOG = require('./_catalog.json'); // { SKU: { b: 'wh' | 'rca', name } }
 
@@ -229,14 +227,6 @@ async function email(msg) {
   return r.ok ? 'ok' : `error ${r.status} ${(await r.text()).slice(0, 200)}`;
 }
 
-async function whatsapp(text) {
-  const phone = process.env.CALLMEBOT_PHONE, key = process.env.CALLMEBOT_APIKEY;
-  if (!phone || !key) return 'off';
-  const u = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(phone)}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(key)}`;
-  const r = await fetch(u, { signal: AbortSignal.timeout(8000) });
-  return r.ok ? 'ok' : `error ${r.status}`;
-}
-
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).end(); }
   if (!sameOrigin(req)) return res.status(403).end();
@@ -250,11 +240,8 @@ module.exports = async function handler(req, res) {
   const msg = build(ev, { place: place(h), device: device(h['user-agent']), base: `${proto}://${host}` });
   if (!msg) return res.status(204).end();
 
-  const [mail, wa] = await Promise.all([
-    email(msg).catch((e) => `error ${e.message}`),
-    whatsapp(msg.wa).catch((e) => `error ${e.message}`),
-  ]);
-  console.log(JSON.stringify({ type: ev.type, client: ev.client || '-', mail, wa }));
-  if (process.env.ALERT_DEBUG === '1') return res.status(200).json({ mail, wa, ...msg });
+  const mail = await email(msg).catch((e) => `error ${e.message}`);
+  console.log(JSON.stringify({ type: ev.type, client: ev.client || '-', mail }));
+  if (process.env.ALERT_DEBUG === '1') return res.status(200).json({ mail, ...msg });
   return res.status(204).end();
 };

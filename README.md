@@ -26,9 +26,9 @@ Sin precios: el cliente arma su pedido y lo manda por WhatsApp o correo.
 | `RESEND_API_KEY` | Clave de Resend (obligatoria para los correos) |
 | `ALERT_TO` | `kuzman@hotpty.com` (por defecto) |
 | `ALERT_CC` | Copia opcional |
-| `CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY` | Opcional: avisos por WhatsApp |
 
 Sin `RESEND_API_KEY` el catálogo funciona igual; solo no salen los correos.
+Los avisos por WhatsApp llegarán con JoeyBot (API oficial de WhatsApp) cuando su número esté activo; cada aviso ya trae su texto corto listo (`msg.wa`).
 
 ## DNS de hotpty.com (una sola vez)
 
