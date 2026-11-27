@@ -4,13 +4,17 @@
 //   open     the client opened the catalog (at most once every 30 min per client)
 //   summary  what the client looked at, sent when they leave the page
 //   quote    the client sent a quote by WhatsApp or email
-// Each one becomes an email (Resend). WhatsApp alerts will come through JoeyBot (WhatsApp Cloud API) once its number is live.
+// Each one becomes an email. WhatsApp alerts will come through JoeyBot (WhatsApp Cloud API) once its number is live.
 //
-// Environment variables (Vercel → Project → Settings → Environment Variables):
-//   RESEND_API_KEY     required for email; without it alerts are skipped and the site keeps working
+// Email goes out through the first sender that is configured (no domain / DNS needed for Gmail):
+//   Gmail (Google Workspace):  SMTP_USER = the account, SMTP_PASS = its app password (SMTP_HOST optional)
+//   Resend:                    RESEND_API_KEY (needs a verified sending domain)
+// Without either, alerts are skipped and the site keeps working.
+//
+// Other environment variables (Vercel → Project → Settings → Environment Variables):
 //   ALERT_TO           recipients, comma separated            (default: kuzman@hotpty.com)
 //   ALERT_CC           optional copy, comma separated
-//   ALERT_FROM         sender                                  (default: Catálogo de Audio <alertas@audio.hotpty.com>)
+//   ALERT_FROM         sender name/address for Resend         (default: Catálogo de Audio <alertas@audio.hotpty.com>)
 
 const CATALOG = require('./_catalog.json'); // { SKU: { b: 'wh' | 'rca', name, bc?, mc? } }
 const QUOTE = require('./_quote.js');       // printable quote PDF, attached to the quote alert
@@ -221,6 +225,7 @@ function build(ev, ctx) {
 /* ---------- senders ---------- */
 
 async function email(msg) {
+  if (process.env.SMTP_USER && process.env.SMTP_PASS) return gmail(msg);
   const key = process.env.RESEND_API_KEY;
   if (!key) return 'off';
   const r = await fetch('https://api.resend.com/emails', {
@@ -231,6 +236,23 @@ async function email(msg) {
     signal: AbortSignal.timeout(8000),
   });
   return r.ok ? 'ok' : `error ${r.status} ${(await r.text()).slice(0, 200)}`;
+}
+
+// Gmail / Google Workspace over SMTP: the alert comes from that account, no DNS changes needed
+async function gmail(msg) {
+  const nodemailer = require('nodemailer');
+  const user = process.env.SMTP_USER;
+  const t = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.gmail.com', port: 465, secure: true,
+    auth: { user, pass: process.env.SMTP_PASS },
+    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000,
+  });
+  await t.sendMail({
+    from: { name: 'Catálogo de Audio', address: user }, to: TO, ...(CC.length ? { cc: CC } : {}),
+    subject: msg.subject, html: msg.html, text: msg.text,
+    attachments: (msg.attachments || []).map((a) => ({ filename: a.filename, content: a.content, encoding: 'base64', contentType: 'application/pdf' })),
+  });
+  return 'ok (gmail)';
 }
 
 module.exports = async function handler(req, res) {

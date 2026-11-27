@@ -2,8 +2,11 @@
   "name": "catalogo-kuzman",
   "private": true,
   "description": "Catálogo de audio Westinghouse + RCA para el Sr. Kuzman: sitio estático + avisos y PDF de cotización",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "nodemailer": "^10.6.1",
     "pdf-lib": "^1.17.1"
   }
 }

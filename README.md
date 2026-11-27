@@ -27,28 +27,21 @@ El mensaje de WhatsApp del cliente también lleva el link al PDF (`/quote.pdf?d=
 
 | Variable | Valor |
 |---|---|
-| `RESEND_API_KEY` | Clave de Resend (obligatoria para los correos) |
+| `SMTP_USER` | Cuenta de Gmail/Workspace que manda los avisos (sin DNS) |
+| `SMTP_PASS` | Contraseña de aplicación de esa cuenta |
+| `RESEND_API_KEY` | Alternativa a Gmail: solo si algún día hay dominio verificado |
 | `ALERT_TO` | `kuzman@hotpty.com` (por defecto) |
 | `ALERT_CC` | Copia opcional |
 
-Sin `RESEND_API_KEY` el catálogo funciona igual; solo no salen los correos.
+Sin `SMTP_USER`/`SMTP_PASS` (ni Resend) el catálogo funciona igual; solo no salen los correos.
 Los avisos por WhatsApp llegarán con JoeyBot (API oficial de WhatsApp) cuando su número esté activo; cada aviso ya trae su texto corto listo (`msg.wa`).
-
-## DNS de hotpty.com (una sola vez)
-
-| Tipo | Nombre | Valor |
-|---|---|---|
-| CNAME | `audio` | el que indique Vercel al agregar el dominio (normalmente `cname.vercel-dns.com`) |
-| TXT | `resend._domainkey.audio` | clave DKIM que muestra Resend para `audio.hotpty.com` |
-| MX | `send.audio` | `feedback-smtp.us-east-1.amazonses.com` (prioridad 10) |
-| TXT | `send.audio` | `v=spf1 include:amazonses.com ~all` |
 
 ## Links personales
 
-`https://audio.hotpty.com/?c=Nombre%20del%20Cliente` → el aviso dice quién abrió.
+`https://<dirección-de-vercel>/?c=Nombre%20del%20Cliente` → el aviso dice quién abrió.
 Con `&b=wh` o `&b=rca` el link abre directo en una marca.
 
 ## Para que no lleguen avisos de nuestros propios equipos
 
-Abrir una vez en cada teléfono o computadora interna: `https://audio.hotpty.com/?yo`
+Abrir una vez en cada teléfono o computadora interna: `https://<dirección-de-vercel>/?yo`
 (para volver a activarlos: `?yo=off`).
