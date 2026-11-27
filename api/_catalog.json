@@ -1,0 +1,110 @@
+{
+ "WBS860B": {
+  "b": "wh",
+  "name": "8\" party speaker"
+ },
+ "WBS1080B": {
+  "b": "wh",
+  "name": "10\" party speaker"
+ },
+ "WBS12100B": {
+  "b": "wh",
+  "name": "12\" party speaker"
+ },
+ "WHBB6540": {
+  "b": "wh",
+  "name": "Portable boombox"
+ },
+ "WHMC60": {
+  "b": "wh",
+  "name": "60W mini system"
+ },
+ "WHMC100": {
+  "b": "wh",
+  "name": "100W mini system"
+ },
+ "WHMC200": {
+  "b": "wh",
+  "name": "200W mini system with subwoofer"
+ },
+ "WHMCT60": {
+  "b": "wh",
+  "name": "Tower mini system"
+ },
+ "WHSB60": {
+  "b": "wh",
+  "name": "30\" soundbar 2.0"
+ },
+ "WHSB100SW": {
+  "b": "wh",
+  "name": "Soundbar 2.1 with wireless subwoofer"
+ },
+ "RCTS830": {
+  "b": "rca",
+  "name": "8\" party speaker"
+ },
+ "RCTS860": {
+  "b": "rca",
+  "name": "Dual 8\" party speaker"
+ },
+ "RCTS890": {
+  "b": "rca",
+  "name": "Triple 8\" party speaker"
+ },
+ "RCTS1260": {
+  "b": "rca",
+  "name": "12\" party speaker"
+ },
+ "RCTS12120": {
+  "b": "rca",
+  "name": "Dual 12\" party speaker"
+ },
+ "RCTS6540R": {
+  "b": "rca",
+  "name": "Dual 6.5\" party speaker"
+ },
+ "RCTS860R": {
+  "b": "rca",
+  "name": "Dual 8\" party speaker"
+ },
+ "RCTS10100R": {
+  "b": "rca",
+  "name": "Dual 10\" party speaker"
+ },
+ "RCTS10100": {
+  "b": "rca",
+  "name": "Dual 10\" party speaker with spare battery"
+ },
+ "RCSS1280": {
+  "b": "rca",
+  "name": "Karaoke tower with smoke machine"
+ },
+ "RCBS15": {
+  "b": "rca",
+  "name": "Aura Speaker"
+ },
+ "RCBS90": {
+  "b": "rca",
+  "name": "Aura Set 3-in-1 speaker system"
+ },
+ "RCBS6560": {
+  "b": "rca",
+  "name": "Boombox with spare battery"
+ },
+ "RCMC480": {
+  "b": "rca",
+  "name": "480W DJ mini system"
+ },
+ "RCMC720": {
+  "b": "rca",
+  "name": "720W DJ mini system with subwoofer"
+ },
+ "RCSB60": {
+  "b": "rca",
+  "name": "30\" soundbar 2.0"
+ },
+ "RCSB100SW": {
+  "b": "rca",
+  "name": "Soundbar 2.1 with wireless subwoofer"
+ }
+}

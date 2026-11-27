@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="all">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Catalog · Mr. Kuzman</title>
+<script>try{var b=new URLSearchParams(location.search).get('b');if(b==='wh'||b==='rca')document.documentElement.setAttribute('data-brand',b)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident dealer line card — plain English, large and easy for any age.
+   IDEA: one link that opens on a portal with two doors. Behind each door is a separate store:
+     Westinghouse on its own side, RCA on its own side — own look, own search, own favorites, own quote. The brands never mix.
+   PICTURE: Westinghouse = party-tower trio on blue; RCA = Miami trio on a light field.
+   COLOUR and TYPE: portal = neutral system type on white; Westinghouse = blue + Barlow;
+     RCA = white, Gray 85% #444041 type, red variant #BA0C2F accents (logo red #D50032 only inside the logo) + Avenir Next (Nunito Sans fallback).
+   LAYOUT: utility strip (back to the portal + language), website header per brand (centred logo, search, likes, my quote),
+     category menu, brand hero, product grid, sticky quote bar, quote sheet. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+  --bg:#ffffff;--ink:#14171c;--muted:#4f5662;--line:#e1e4e8;--soft:#f2f3f5;--wa:#1c8c4c;
+  --acc:#14171c;--hi:#14171c;--shadow:rgba(20,23,28,.16);
+  --hdr:#ffffff;--hdr-ink:#14171c;--fld:#f2f3f5;--qb:#14171c;--qb-ink:#ffffff;--bdg:#14171c;--bdg-ink:#ffffff;
+  --focus:#f5b400;--err:#c0392b;--scrim:rgba(5,12,28,.55);
+  --sysf:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --whf:Barlow,system-ui,sans-serif;--whh:"Barlow Condensed",Barlow,system-ui,sans-serif;
+  --rcaf:"Avenir Next",Avenir,"Nunito Sans",system-ui,sans-serif;
+  --f:var(--sysf);--fh:var(--sysf);--w1:700;--w3:700;--lh:1.08}
+html:root[data-brand=wh]{--ink:#0e1726;--muted:#4a5568;--line:#dfe4ec;--soft:#eef3fb;--acc:#0b3c8c;--hi:#0b3c8c;--shadow:rgba(11,60,140,.18);
+  --hdr:#0b3c8c;--hdr-ink:#ffffff;--fld:#ffffff;--qb:#ffffff;--qb-ink:#0b3c8c;--bdg:#ffffff;--bdg-ink:#0b3c8c;
+  --f:var(--whf);--fh:var(--whh);--w1:700;--w3:700;--lh:1.05}
+html:root[data-brand=rca]{--ink:#444041;--muted:rgba(68,64,65,.8);--line:#DCDDDE;--soft:#F1F1F2;--acc:#444041;--hi:#BA0C2F;--shadow:rgba(68,64,65,.16);
+  --hdr:#ffffff;--hdr-ink:#444041;--fld:#F1F1F2;--qb:#444041;--qb-ink:#ffffff;--bdg:#BA0C2F;--bdg-ink:#ffffff;
+  --focus:#BA0C2F;--err:#BA0C2F;--scrim:rgba(68,64,65,.6);
+  --f:var(--rcaf);--fh:var(--rcaf);--w1:300;--w3:600;--lh:1.12}
+[data-b=wh]{--ink:#0e1726;--muted:#4a5568;--line:#dfe4ec;--soft:#eef3fb;--acc:#0b3c8c;--hi:#0b3c8c;--shadow:rgba(11,60,140,.18);--f:var(--whf);--fh:var(--whh);--w1:700;--w3:700;--lh:1.05}
+[data-b=rca]{--focus:#BA0C2F;--err:#BA0C2F;--ink:#444041;--muted:rgba(68,64,65,.8);--line:#DCDDDE;--soft:#F1F1F2;--acc:#444041;--hi:#BA0C2F;--shadow:rgba(68,64,65,.16);--f:var(--rcaf);--fh:var(--rcaf);--w1:300;--w3:600;--lh:1.12}
+[data-b]{font-family:var(--f);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--fh);font-weight:var(--w1);line-height:var(--lh);margin:0;text-wrap:balance}
+h3,h4{font-weight:var(--w3)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.count{border-radius:999px;padding:0 8px;font-size:14px;min-width:24px;text-align:center}
+
+/* ---------- what each view shows: the portal, or one brand store ---------- */
+#portal{display:none}
+html:root[data-brand=all] #portal{display:block}
+html:root[data-brand=all] :is(header.top,#nav,#catalog,#bar,.flogo){display:none}
+html:root[data-brand=all] footer{padding-bottom:40px}
+[data-hero]{display:none}
+html:root[data-brand=wh] [data-hero=wh],html:root[data-brand=rca] [data-hero=rca]{display:block}
+.lg{display:none}
+html:root[data-brand=wh] .lg.wh,html:root[data-brand=rca] .lg.rca{display:flex;align-items:center}
+.lg img{display:block;width:auto}
+
+/* ---------- utility strip ---------- */
+.bstrip{background:var(--soft);border-bottom:1px solid var(--line)}
+.bs{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
+.bback{display:none;align-items:center;gap:8px;height:100%;color:var(--ink);text-decoration:none;font:600 13px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.bback span:first-child{font-size:17px;letter-spacing:0}
+@media(hover:hover){.bback:hover{color:var(--hi)}}
+.ptag{font:600 13px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root:not([data-brand=all]) .bback{display:inline-flex}
+html:root:not([data-brand=all]) .ptag{display:none}
+.lang{display:flex;align-items:center;flex:none}
+.lang select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;font:600 14px/1.2 var(--f)}
+.lang select option{color:#14171c;background:#fff}
+
+/* ---------- the portal: two doors ---------- */
+.portal{background:#fff;color:#14171c}
+.ph{text-align:center;padding:clamp(18px,2.6vw,34px) max(5vw,16px) clamp(16px,2.2vw,26px)}
+.ph h1{font-size:clamp(30px,3.6vw,46px);color:#14171c;margin-top:10px}
+.ph p{margin:10px auto 0;max-width:46ch;color:#4f5662;font-size:18px;text-wrap:pretty}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.door{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;
+  padding:clamp(22px,2.6vw,36px) 20px clamp(22px,2.4vw,32px);text-decoration:none;overflow:hidden}
+.door.wh{background:#0b3c8c;color:#fff;font-family:var(--whf)}
+.door.rca{background:#F1F1F2;color:#444041;font-family:var(--rcaf)}
+.dlogo{display:flex;align-items:center;justify-content:center;line-height:0;min-height:clamp(56px,6vw,84px)}
+.dlogo img{display:block;width:auto}
+.door.wh .dlogo img{height:clamp(30px,3.4vw,44px)}
+.door.rca .dlogo img{height:clamp(56px,6vw,84px)}
+.dpics{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:3%;width:100%;max-width:520px;height:clamp(190px,min(24vw,30vh),320px)}
+.dpics::after{content:"";position:absolute;left:12%;right:12%;bottom:-10px;height:26px;border-radius:50%;filter:blur(10px);background:rgba(0,0,0,.32)}
+.door.rca .dpics::after{background:rgba(68,64,65,.2)}
+.dpics img{position:relative;z-index:1;width:auto;max-width:34%;object-fit:contain;object-position:50% 100%;transition:transform .35s ease}
+.dpics .a{height:70%}.dpics .b{height:86%}.dpics .c{height:100%}
+.door.rca .dpics .a{height:64%}.door.rca .dpics .b{height:88%}
+@media(hover:hover){.door:hover .dpics img{transform:translateY(-6px)}}
+.dfoot{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-weight:600;font-size:17px}
+.dq{font-size:14px;font-weight:600;border-radius:999px;padding:3px 10px}
+.door.wh .dq{background:rgba(255,255,255,.16)}
+.door.rca .dq{background:#fff}
+.go{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 28px;min-height:48px;font-weight:600;font-size:17px}
+.door.wh .go{background:#fff;color:#0b3c8c}
+.door.rca .go{background:#444041;color:#fff}
+.pfoot{display:flex;justify-content:center;padding:28px max(5vw,16px) 4px}
+
+/* ---------- website-style header: centred logo, search, likes, my quote, category menu ---------- */
+:root{--tbh:72px;--nvh:50px}
+html{scroll-padding-top:calc(var(--tbh) + var(--nvh) + 12px)}
+header.top{position:sticky;top:0;z-index:20;background:var(--hdr);color:var(--hdr-ink);box-shadow:0 1px 0 var(--line)}
+html:root[data-brand=wh] header.top{box-shadow:none}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;height:var(--tbh)}
+.tl,.tr{display:flex;align-items:center;gap:10px}
+.tl{justify-self:start}.tr{justify-self:end}
+.logo{justify-self:center;display:flex;align-items:center;line-height:0;border-radius:6px;text-decoration:none}
+.logo .wh img{height:34px}
+.logo .rca img{height:44px}
+.ib{flex:none;position:relative;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--hdr-ink);display:grid;place-items:center;padding:0}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.ib:hover{background:rgba(127,127,127,.16)}}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.bdg{position:absolute;top:1px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--bdg);color:var(--bdg-ink);font:700 12px/20px var(--f);text-align:center}
+.qbtn{flex:none;background:var(--qb);color:var(--qb-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.qbtn svg{width:20px;height:20px;flex:none}
+.qbtn .count{background:var(--qb-ink);color:var(--qb)}
+.srch{display:flex;align-items:center;margin:0}
+.fld{display:flex;align-items:center;gap:8px;width:100%;height:44px;background:var(--fld);color:var(--ink);border-radius:999px;padding:0 5px 0 14px}
+.fld:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.fld>svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+.fld input{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:16px;outline:none;padding:0;-webkit-appearance:none;appearance:none}
+.fld input::placeholder{color:var(--muted);opacity:1}
+.fld input::-webkit-search-cancel-button,.fld input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.clr{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(127,127,127,.18);color:inherit;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;visibility:hidden}
+.srch.has .clr{visibility:visible}
+#srchBtn{display:none}
+.nav{position:sticky;top:var(--tbh);z-index:19;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{padding:0}
+.navi{display:flex;align-items:stretch;gap:clamp(20px,3vw,44px);height:var(--nvh);overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px);--fl:0px;--fr:0px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.navi::-webkit-scrollbar{display:none}
+.navi.fl{--fl:36px}.navi.fr{--fr:36px}
+.navi>:first-child{margin-left:auto}.navi>:last-child{margin-right:auto}
+.nv{flex:none;position:relative;border:0;background:none;padding:0 2px;color:var(--ink);font:600 14px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+html:root[data-brand=rca] .nv{font-weight:500}
+.nv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hi);transform:scaleX(0);transition:transform .2s}
+@media(hover:hover){.nv:hover{color:var(--hi)}}
+.nv[aria-pressed=true]{color:var(--hi)}
+.nv[aria-pressed=true]::after{transform:none}
+.nv:focus-visible{outline-offset:-3px}
+
+/* ---------- brand heroes ---------- */
+.hero{background:var(--bg);color:var(--ink);overflow:hidden}
+.hero h1{color:var(--acc)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:40px}
+.hero h1{font-size:clamp(34px,4vw + 22px,64px)}
+@media(min-width:601px){.hero h1{font-size:clamp(34px,5.7vw,64px)}}
+.hero h1 span{display:block}
+.hero .wrap>div:first-child{container-type:inline-size}
+.for{display:inline-block;background:var(--soft);color:var(--acc);font-weight:600;border-radius:999px;padding:6px 14px;font-size:15px;margin-bottom:16px}
+.portal .for{margin-bottom:0}
+.hero p{font-size:19px;max-width:42ch;color:var(--muted);margin:16px 0 24px;text-wrap:pretty}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:40px}
+.hero[data-hero=rca] h1{font-size:clamp(32px,2.9vw + 14px,54px);letter-spacing:-.01em}
+.hero[data-hero=rca] h1 span:first-child{color:var(--hi)}
+.btn{border:0;border-radius:12px;padding:14px 22px;font-weight:600;min-height:52px;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.w{background:#fff;color:var(--acc)}.btn.pri{background:var(--acc);color:#fff}.btn.sec{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.btn.wa{background:var(--wa);color:#fff;width:100%}.btn.b{background:var(--acc);color:#fff;width:100%}
+.btn.g{background:var(--soft);color:var(--ink);width:100%}
+.pfoot .btn.wa{width:auto;padding:14px 26px}
+.stage{position:relative;height:clamp(280px,34vw,420px);display:flex;align-items:flex-end;justify-content:center;gap:2%}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:-30px;height:60px;border-radius:50%;background:var(--shadow);filter:blur(12px)}
+.stage img{position:relative;z-index:1;height:auto;object-fit:contain;object-position:50% 100%}
+.stage .s8{height:72%}.stage .s10{height:86%}.stage .s12{height:100%}
+.stage .r8{height:64%}.stage .r86{height:88%}.stage .r12{height:100%}
+
+/* ---------- catalog ---------- */
+main#catalog{min-height:calc(100vh - var(--tbh) - var(--nvh))}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding:32px 0 16px}
+.sec-h h2{font-size:34px}.sec-h span{color:var(--muted);font-size:15px}
+.sec-m{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.lnk{border:0;background:none;padding:0;color:var(--acc);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+#grid{padding-bottom:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .ph{background:#000;aspect-ratio:16/10;display:block;position:relative;border:0;padding:0;width:100%;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+@media(hover:hover){.card .ph:hover img{transform:scale(1.04)}}
+.vchip{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}
+.badge{position:absolute;top:12px;left:12px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:14px;color:var(--muted)}
+.card h3{font-size:26px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none}
+.keys li{background:var(--soft);border-radius:6px;padding:3px 8px;font-size:14px;white-space:nowrap}
+.price{font-size:14px;color:var(--muted);margin-top:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.more{flex:1 1 auto;padding:0 14px;white-space:nowrap;background:transparent;border:2px solid var(--line);border-radius:10px;min-height:48px;font-weight:600}
+.add{flex:1 1 auto;padding:0 14px;white-space:nowrap;background:var(--acc);color:#fff;border:0;border-radius:10px;min-height:48px;font-weight:600}
+.add.in{background:var(--soft);color:var(--ink)}
+.none{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 16px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.none p{margin:0;font-size:18px;max-width:38ch}
+.hrt{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px rgba(5,12,28,.22)}
+.hrt svg,.hb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.hrt[aria-pressed=true],.hb[aria-pressed=true]{color:var(--hi)}
+.hrt[aria-pressed=true] svg,.hb[aria-pressed=true] svg{fill:currentColor}
+.pop svg{animation:pop .35s ease}
+@keyframes pop{45%{transform:scale(1.3)}}
+
+/* ---------- quote bar, sheet, footer ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--acc);color:#fff;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.bar .btn{margin-left:auto;white-space:nowrap;flex:none}
+#barText{min-width:0;font-weight:500}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:30;display:none}
+.scrim.on{display:block}
+.sheet{position:fixed;z-index:31;background:var(--bg);color:var(--ink);display:none;flex-direction:column;overflow:auto;
+  inset:auto 0 0 0;max-height:92vh;border-radius:20px 20px 0 0}
+.sheet.on{display:flex}
+@media(min-width:760px){.sheet{inset:0 0 0 auto;width:min(560px,100vw);max-height:none;border-radius:0}}
+.sh-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.sh-h h2{font-size:28px;font-weight:var(--w3)}
+.x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
+.sh-b{padding:20px;display:flex;flex-direction:column;gap:16px}
+.viewer{background:#000;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;height:300px}
+.viewer img,.viewer video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.th{flex:none;position:relative;border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background-color:#000;background-repeat:no-repeat;background-origin:border-box;width:96px;height:56px}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.th .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35)}
+.ttl .cat{display:block;margin-bottom:4px}
+.ttl h3{font-size:28px}
+table.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--muted);width:42%}
+.act{display:flex;gap:10px}
+.act .btn.b{flex:1;width:auto}
+.hb{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;padding:0}
+.hb svg{width:24px;height:24px}
+.hb[aria-pressed=true]{border-color:var(--hi)}
+.qi{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.qi img{width:64px;height:64px;object-fit:cover;background:#000;border-radius:8px}
+.qi b{font-family:var(--fh);font-weight:var(--w3);font-size:22px;line-height:1.15;display:block}.qi small{color:var(--muted)}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px}
+.step button{width:44px;height:44px;border:0;background:transparent;font-size:22px}
+.step input{width:56px;text-align:center;border:0;background:transparent;font-size:17px;height:44px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+label.f input,label.f select,label.f textarea{border:2px solid var(--line);border-radius:10px;padding:12px;font-size:16px;font-weight:400;background:var(--bg);min-height:48px}
+.err{color:var(--err);font-size:14px;font-weight:500;min-height:1em}
+.note{background:var(--soft);border-radius:12px;padding:14px;font-size:15px}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.done{text-align:center;padding:24px 4px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--wa);color:#fff;font-size:40px;display:grid;place-items:center;margin:0 auto 16px}
+.sample{font-size:13px;color:var(--muted)}
+footer{background:var(--soft);color:var(--ink);padding:32px 0 120px;font-size:15px}
+html:root[data-brand=wh] footer{background:#0b3c8c;color:#fff}
+footer a{color:inherit}
+footer .sample{color:inherit;opacity:.85}
+.flogo{margin-bottom:14px;line-height:0}
+.flogo .wh img{height:40px}.flogo .rca img{height:52px}
+.sheet:focus{outline:none}
+.pmedia,.pinfo{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}.card .ph img{transition:none}.pop svg{animation:none}.nv::after{transition:none}.dpics img{transition:none}}
+
+/* ---------- responsive ---------- */
+@media(max-width:700px){
+  .doors{grid-template-columns:minmax(0,1fr)}
+  .door{gap:14px;padding:24px 16px 28px}
+  .dpics{height:clamp(170px,46vw,240px)}
+  .ph p{font-size:17px}
+}
+@media(max-width:600px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{order:2;height:260px}.hero .cta{padding-bottom:16px}.sec-h h2{font-size:28px}
+  .hero[data-hero=rca] h1{font-size:clamp(29px,8.2vw,42px)}
+}
+@media(max-width:480px){
+  .qi{grid-template-columns:56px minmax(0,1fr);row-gap:10px}
+  .qi img{width:56px;height:56px}
+  .qi .step{grid-column:2;justify-self:start}
+  .bar{font-size:15px}
+  .bar .btn{font-size:15px;padding:10px 14px;min-height:44px}
+}
+@media(min-width:1024px){
+  .sheet.wide{top:4vh;bottom:4vh;left:50%;right:auto;transform:translateX(-50%);width:min(1180px,94vw);max-height:none;border-radius:20px}
+}
+@media(min-width:1024px),(orientation:landscape) and (max-height:540px) and (min-width:560px){
+  .sheet.wide .sh-b{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+  .sheet.wide .pmedia{position:sticky;top:88px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:560px) and (max-width:1023px){
+  .sheet.wide{inset:0;width:100%;max-height:none;border-radius:0}
+  .sheet.wide .pmedia{top:72px}
+  .sheet.wide .sh-b{gap:20px;padding:14px 20px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .hero .wrap{padding-top:20px;align-items:center}
+  .hero h1,.hero[data-hero=rca] h1{font-size:34px}
+  .hero p{font-size:16px;margin:10px 0 16px}
+  .hero .cta{padding-bottom:20px}
+  .stage{height:230px}
+  .bar .wrap{padding-block:8px}
+  .sh-h{padding:10px 20px}
+  .dpics{height:170px}
+}
+@media(min-width:1600px){.wrap{max-width:1440px}}
+@media(min-width:960px){
+  .srch{flex:1 1 auto;width:clamp(170px,20vw,300px)}
+}
+@media(max-width:959px){
+  :root{--tbh:60px;--nvh:46px}
+  .logo .wh img{height:28px}
+  .logo .rca img{height:38px}
+  #srchBtn{display:grid}
+  .srch{display:none;position:absolute;left:0;right:0;top:100%;z-index:21;background:var(--hdr);padding:6px max(5vw,16px) 12px;box-shadow:0 10px 18px rgba(5,12,28,.18)}
+  .top.searching .srch{display:flex}
+  .clr{visibility:visible}
+  .nv{font-size:13px;letter-spacing:.1em}
+}
+@media(max-width:720px){
+  .qbtn .ql{display:none}
+  .qbtn{padding:10px 14px}
+  .lang select{padding:6px 6px 6px 10px}
+}
+@media(max-width:480px){
+  :root{--tbh:56px;--nvh:44px}
+  .tb{gap:4px;padding-inline:12px}
+  .tl,.tr{gap:4px}
+  .logo .wh img{height:22px}
+  .logo .rca img{height:34px}
+  .qbtn{position:relative;width:44px;height:44px;padding:0;justify-content:center;background:transparent;color:var(--hdr-ink)}
+  .qbtn svg{width:24px;height:24px}
+  .qbtn .count{position:absolute;top:1px;right:-2px;min-width:20px;height:20px;padding:0 5px;background:var(--bdg);color:var(--bdg-ink);font:700 12px/20px var(--f)}
+  .qbtn.zero .count{display:none}
+  .navi{gap:22px}
+  .bs{gap:8px}
+  .bback,.ptag{font-size:12px;letter-spacing:.08em}
+}
+@media(max-width:340px){
+  .ib,.qbtn{width:40px;height:40px}
+  .logo .wh img{height:20px}
+  .logo .rca img{height:30px}
+  .tb{padding-inline:8px}
+  .lang select{padding:6px 4px 6px 8px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  :root{--tbh:52px}
+  html{scroll-padding-top:calc(var(--tbh) + 12px)}
+  .nav{position:static}
+  .sec-h{padding-top:20px}
+}
+/* RCA headline lines never wrap: size follows the text column (container units) */
+@supports(font-size:1cqw){
+  .hero[data-hero=rca] h1{font-size:min(54px,11cqw)}
+  @media(max-width:600px){.hero[data-hero=rca] h1{font-size:min(42px,11cqw)}}
+  @media(orientation:landscape) and (max-height:540px){.hero[data-hero=rca] h1{font-size:min(34px,10cqw)}}
+}
+</style>
+</head>
+<body>
+<div class="bstrip"><div class="wrap bs">
+  <a class="bback" id="bBack" href="?" data-brand-go="all"><span aria-hidden="true">←</span> <span data-i="backPortal">All brands</span></a>
+  <span class="ptag" data-i="pTag">Audio catalog</span>
+  <label class="lang"><span class="sr" data-i="language">Language</span>
+    <select id="langSel" aria-label="Language">
+      <option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option>
+    </select></label>
+</div></div>
+<header class="top" id="top"><div class="wrap tb">
+  <div class="tl">
+    <button class="ib" id="srchBtn" type="button" aria-controls="srch" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></button>
+    <form class="srch" id="srch" role="search" autocomplete="off">
+      <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="clr" id="qClr">×</button></div>
+    </form>
+  </div>
+  <a class="logo" id="logo" href="#top">
+    <span class="lg wh"><img src="img/logo-white.png" alt="Westinghouse" width="158" height="34"></span>
+    <span class="lg rca"><img src="img/rca-logo.svg" alt="RCA" width="44" height="44"></span>
+  </a>
+  <div class="tr">
+    <button class="ib fav" id="favBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="bdg" id="favCnt" hidden>0</span></button>
+    <button class="qbtn" id="openQuote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><span class="ql" data-i="myQuote">My quote</span> <span class="count" id="cnt">0</span></button>
+  </div>
+</div></header>
+<nav class="nav" id="nav" aria-label="Categories"><div class="wrap"><div class="navi" id="navi"></div></div></nav>
+
+<section class="portal" id="portal" aria-labelledby="pTitle">
+  <div class="ph">
+    <span class="for"></span>
+    <h1 id="pTitle" data-i="pTitle">Choose a brand</h1>
+    <p data-i="pSub"></p>
+  </div>
+  <div class="doors">
+    <a class="door wh" href="?b=wh" data-brand-go="wh">
+      <span class="dlogo"><img src="img/logo-white.png" alt="Westinghouse" width="205" height="44"></span>
+      <span class="dpics"><img class="a" src="img/hero-860.webp" alt=""><img class="b" src="img/hero-1080.webp" alt=""><img class="c" src="img/hero-12100.webp" alt=""></span>
+      <span class="dfoot"><span class="dn"><span data-n="wh"></span><span class="dq" data-qn="wh" hidden></span></span><span class="go"><span data-i="explore"></span> →</span></span>
+    </a>
+    <a class="door rca" href="?b=rca" data-brand-go="rca">
+      <span class="dlogo"><img src="img/rca-logo.svg" alt="RCA" width="84" height="84"></span>
+      <span class="dpics"><img class="a" src="img/rca-hero-830.webp" alt=""><img class="b" src="img/rca-hero-860.webp" alt=""><img class="c" src="img/rca-hero-12120.webp" alt=""></span>
+      <span class="dfoot"><span class="dn"><span data-n="rca"></span><span class="dq" data-qn="rca" hidden></span></span><span class="go"><span data-i="explore"></span> →</span></span>
+    </a>
+  </div>
+  <div class="pfoot"><a class="btn wa" data-wa href="#" target="_blank" rel="noopener" data-i="talk"></a></div>
+</section>
+
+<section class="hero" data-hero="wh"><div class="wrap">
+  <div>
+    <span class="for"></span>
+    <h1 data-ih="h1wh"></h1>
+    <p data-i="heroPwh"></p>
+    <div class="cta">
+      <a class="btn pri" href="#catalog" data-c="all" data-i="seeModels">See all models</a>
+      <a class="btn sec" data-wa href="#" target="_blank" rel="noopener" data-i="talk"></a>
+    </div>
+  </div>
+  <figure class="stage" style="margin:0">
+    <img class="s8" src="img/hero-860.webp" alt="WBS860B" loading="lazy">
+    <img class="s10" src="img/hero-1080.webp" alt="WBS1080B" loading="lazy">
+    <img class="s12" src="img/hero-12100.webp" alt="WBS12100B" loading="lazy">
+  </figure>
+</div></section>
+
+<section class="hero" data-hero="rca"><div class="wrap">
+  <div>
+    <span class="for"></span>
+    <h1 data-ih="h1rca"></h1>
+    <p data-i="heroPrca"></p>
+    <div class="cta">
+      <a class="btn pri" href="#catalog" data-c="all" data-i="seeModels">See all models</a>
+      <a class="btn sec" data-wa href="#" target="_blank" rel="noopener" data-i="talk"></a>
+    </div>
+  </div>
+  <figure class="stage" style="margin:0">
+    <img class="r8" src="img/rca-hero-830.webp" alt="RCTS830" loading="lazy">
+    <img class="r86" src="img/rca-hero-860.webp" alt="RCTS860" loading="lazy">
+    <img class="r12" src="img/rca-hero-12120.webp" alt="RCTS12120" loading="lazy">
+  </figure>
+</div></section>
+
+<main class="wrap" id="catalog">
+  <div class="sec-h"><h2 id="secTitle"></h2><div class="sec-m" aria-live="polite"><span id="secCount"></span><button class="lnk" id="secClear" data-c="all" hidden></button></div></div>
+  <div id="grid"></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="flogo">
+    <span class="lg wh"><img src="img/logo-white.png" alt="Westinghouse" width="186" height="40"></span>
+    <span class="lg rca"><img src="img/rca-logo.svg" alt="RCA" width="52" height="52"></span>
+  </div>
+  <p><b data-i="contact">Your sales contact:</b> Mr. Kuzman · WhatsApp +507 6070-0844 · kuzman@hotpty.com</p>
+  <p id="legal"></p>
+  <p class="sample" data-i="proto"></p>
+</div></footer>
+
+<div class="bar" id="bar"><div class="wrap">
+  <span id="barText"></span>
+  <button class="btn w" id="barBtn" data-i="review">Review quote</button>
+</div></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1">
+  <div class="sh-h"><h2 id="shTitle"></h2><button class="x" id="shClose" aria-label="Close">×</button></div>
+  <div class="sh-b" id="shBody"></div>
+</aside>
+
+<script>
+{
+const CFG = {
+  rep: 'Mr. Kuzman',
+  wa: '50760700844',
+  email: 'kuzman@hotpty.com',
+  api: '/api/notify' /* alerts to Mr. Kuzman: open, visit summary, quote */
+};
+const BRANDS=['all','wh','rca'];          /* 'all' = the portal with the two doors */
+const BN={wh:'Westinghouse',rca:'RCA'};
+const P = [
+ {sku:'WBS860B',b:'wh',cat:'party',name:'8" party speaker',badge:'New',keys:['60W','8" × 2','Battery','Wireless mic'],
+  spec:[['Power','60W'],['Drivers','8" × 2'],['Battery','Rechargeable 7.4V 4,500mAh'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB light ring']]},
+ {sku:'WBS1080B',b:'wh',cat:'party',name:'10" party speaker',badge:'New',keys:['80W','10" × 2','Battery','Wireless mic'],
+  spec:[['Power','80W'],['Drivers','10" × 2'],['Battery','Rechargeable 11.1V 4,400mAh'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB light ring']]},
+ {sku:'WBS12100B',b:'wh',cat:'party',name:'12" party speaker',badge:'New',keys:['100W','12" × 2','X-BASS','Wireless mic'],
+  spec:[['Power','100W'],['Drivers','12" × 2'],['Bass','X-BASS'],['Battery','Rechargeable 12V 7Ah'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB light ring']]},
+ {sku:'WHBB6540',b:'wh',cat:'portable',name:'Portable boombox',keys:['40W','Up to 6 h battery','TWS','RGB'],
+  spec:[['Power','40W'],['Drivers','6.5" × 2'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Design','Carry handle, stands upright or flat'],['Karaoke','Mic input and recording'],['Lights','RGB']]},
+ {sku:'WHMC60',b:'wh',cat:'mini',name:'60W mini system',keys:['60W RMS','CD','Bluetooth','110–240V'],
+  spec:[['Power','60W RMS'],['Format','3 pieces: main unit + 2 speakers'],['Drivers','5.25" × 2 + 2" × 2'],['Sources','CD, Bluetooth, USB, FM radio'],['Sound','5-mode EQ'],['Remote','Yes, bass and treble'],['Display','4-digit LED'],['Voltage','110–240V']]},
+ {sku:'WHMC100',b:'wh',cat:'mini',name:'100W mini system',keys:['100W','CD','Bluetooth','110–240V'],
+  spec:[['Power','100W'],['Format','3 pieces: main unit + 2 speakers'],['Drivers','5.25" × 2 + 2" × 2'],['Sources','CD/MP3, Bluetooth, USB, AUX, FM'],['Sound','EQ modes'],['Remote','Yes'],['Display','Backlit'],['Lights','RGB'],['Voltage','110–240V']]},
+ {sku:'WHMC200',b:'wh',cat:'mini',name:'200W mini system with subwoofer',keys:['200W RMS','8" subwoofer','CD','110–240V'],
+  spec:[['Power','200W RMS'],['Format','2.1, 4 pieces: main unit + 2 speakers + subwoofer'],['Subwoofer','8"'],['Drivers','2.25" + 2"'],['Sources','CD / CD-R / CD-RW, Bluetooth 5.0, USB, AUX'],['Sound','5-mode EQ'],['Remote','Yes, bass and treble'],['Display','Backlit'],['Lights','Blue'],['Voltage','110–240V']]},
+ {sku:'WHMCT60',b:'wh',cat:'mini',name:'Tower mini system',badge:'New',keys:['60W','8"','CD','TWS'],
+  spec:[['Power','60W'],['Format','Single tower cabinet'],['Driver','8"'],['Sources','CD/MP3, Bluetooth, USB, AUX, FM'],['Bluetooth','Yes, with TWS pairing'],['Sound','EQ'],['Voltage','110–240V'],['Battery','No, plug-in']]},
+ {sku:'WHSB60',b:'wh',cat:'soundbar',name:'30" soundbar 2.0',keys:['60W','Roku TV Ready','Bluetooth','TWS'],
+  spec:[['Power','60W'],['Channels','2.0'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','Bluetooth, USB'],['Pairing','TWS'],['Controls','Touch panel: power, source, volume']]},
+ {sku:'WHSB100SW',b:'wh',cat:'soundbar',name:'Soundbar 2.1 with wireless subwoofer',badge:'Best seller',keys:['100W','Wireless sub','Roku TV Ready','Bluetooth'],
+  spec:[['Power','100W'],['Channels','2.1'],['Subwoofer','4", wireless'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','Bluetooth, USB'],['Pairing','TWS']]},
+
+ {sku:'RCTS830',b:'rca',ser:'Miami Series',cat:'party',name:'8" party speaker',keys:['8" × 1','Up to 6 h battery','LED display','Wireless mic'],
+  spec:[['Driver','8" × 1'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
+ {sku:'RCTS860',b:'rca',ser:'Miami Series',cat:'party',name:'Dual 8" party speaker',keys:['8" × 2','Up to 6 h battery','LED display','Wireless mic'],
+  spec:[['Drivers','8" × 2'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
+ {sku:'RCTS890',b:'rca',ser:'Miami Series',cat:'party',name:'Triple 8" party speaker',keys:['100W','8" × 3','Up to 6 h battery','Wireless mic'],
+  spec:[['Power','100W'],['Drivers','8" × 3'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
+ {sku:'RCTS1260',b:'rca',ser:'Miami Series',cat:'party',name:'12" party speaker',keys:['12" × 1','Up to 6 h battery','LED display','Wireless mic'],
+  spec:[['Driver','12" × 1'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
+ {sku:'RCTS12120',b:'rca',ser:'Miami Series',cat:'party',name:'Dual 12" party speaker',keys:['120W','12" × 2','Up to 6 h battery','Wireless mic'],
+  spec:[['Power','120W'],['Drivers','12" × 2'],['Battery','Rechargeable, up to 6 hours'],['Bluetooth','Yes, TWS with any Miami Series model'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Display','LED, shows artist and song'],['Lights','RGB'],['Cabinet','Wood']]},
+ {sku:'RCTS6540R',b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 6.5" party speaker',keys:['40W','6.5" × 2','Up to 6 h battery','1 wireless mic'],
+  spec:[['Power','40W'],['Drivers','6.5" × 2'],['Battery','Rechargeable 4,500mAh'],['Playtime','Up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','1 wireless mic included'],['Display','LED'],['Lights','RGB perimeter light']]},
+ {sku:'RCTS860R',b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 8" party speaker',keys:['60W','8" × 2','Up to 6 h battery','2 wireless mics'],
+  spec:[['Power','60W'],['Drivers','8" × 2'],['Battery','Rechargeable 5,400mAh'],['Playtime','Up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','2 wireless mics included'],['Display','LED'],['Lights','RGB perimeter light']]},
+ {sku:'RCTS10100R',b:'rca',ser:'Tokyo Series',cat:'party',name:'Dual 10" party speaker',keys:['100W','10" × 2','Up to 6 h battery','2 wireless mics'],
+  spec:[['Power','100W'],['Drivers','10" × 2'],['Battery','Rechargeable 7,200mAh'],['Playtime','Up to 6 hours'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB'],['Radio','FM'],['Microphone','2 wireless mics included'],['Display','LED'],['Lights','RGB perimeter light']]},
+ {sku:'RCTS10100',b:'rca',ser:'Infinito Series',cat:'party',name:'Dual 10" party speaker with spare battery',keys:['100W','10" × 2','Spare battery','Auracast'],
+  spec:[['Power','100W'],['Drivers','10" × 2, rear bass port'],['Battery','Two 11.1V 6,600mAh packs (spare included)'],['Bluetooth','Yes, with TWS pairing'],['Multi-speaker','Auracast'],['Inputs','USB'],['Radio','FM'],['Microphone','Wireless mic included'],['Lights','RGB'],['Mobility','Wheels and handle']]},
+ {sku:'RCSS1280',b:'rca',cat:'party',name:'Karaoke tower with smoke machine',keys:['12" × 2','Smoke machine','2 wireless mics','RGB'],
+  spec:[['Drivers','12" × 2'],['Effects','Built-in smoke machine'],['Microphone','2 wireless mics included'],['Controls','Echo and tone for the mic'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB, TF card'],['Radio','FM'],['Lights','RGB LED'],['Battery','No, plug-in']]},
+ {sku:'RCBS15',b:'rca',ser:'Aura Series',cat:'portable',name:'Aura Speaker',keys:['15W','IPX6','Up to 13 h battery','Auracast'],
+  spec:[['Power','15W'],['Battery','Rechargeable 7.4V 2,000mAh'],['Playtime','Up to 13 hours'],['Water resistance','IPX6'],['Multi-speaker','Auracast'],['Bass','Bass Boost'],['Charging','USB-C']]},
+ {sku:'RCBS90',b:'rca',ser:'Aura Series',cat:'portable',name:'Aura Set 3-in-1 speaker system',keys:['90W','3-in-1','Up to 30 h battery','IPX6'],
+  spec:[['Power','90W total'],['Format','Boombox + 2 detachable satellite speakers'],['Battery','Rechargeable 7.4V 4,500mAh + 3.7V 2,000mAh × 2'],['Playtime','Up to 30 hours'],['Water resistance','IPX6'],['Multi-speaker','Auracast'],['Bass','Bass Boost'],['Connectivity','Bluetooth, USB-C, USB-A, AUX'],['Design','Carry handle']]},
+ {sku:'RCBS6560',b:'rca',cat:'portable',name:'Boombox with spare battery',keys:['60W','6.5" × 2','Spare battery','Wireless mic'],
+  spec:[['Power','60W'],['Drivers','6.5" × 2'],['Battery','Removable 7.4V 6,000mAh + spare battery'],['Bluetooth','Yes, with TWS pairing'],['Inputs','USB, mic input'],['Radio','FM'],['Microphone','Wireless mic included'],['Controls','Bass and treble, backlit'],['Lights','RGB halo']]},
+ {sku:'RCMC480',b:'rca',cat:'mini',name:'480W DJ mini system',keys:['480W','HDMI ARC','DJ scratch knob','RGB'],
+  spec:[['Power','480W'],['Format','3 pieces: main unit + 2 speakers'],['Drivers','6.5" × 2 woofers + 3" × 2 tweeters'],['Sources','Bluetooth, USB, FM radio, HDMI ARC'],['DJ','Scratch knob and effect pads'],['Lights','RGB rings with light modes'],['Display','Backlit'],['In the box','HDMI, optical and power cables'],['Voltage','110–220V']]},
+ {sku:'RCMC720',b:'rca',cat:'mini',name:'720W DJ mini system with subwoofer',keys:['720W','8" subwoofer','HDMI ARC','DJ scratch knob'],
+  spec:[['Power','720W'],['Format','4 pieces: main unit + 2 speakers + subwoofer'],['Subwoofer','8"'],['Drivers','6.5" × 2 woofers + 3" × 2 tweeters'],['Sources','Bluetooth, USB, FM radio, HDMI ARC'],['DJ','Scratch knob and effect pads'],['Lights','RGB rings with light modes'],['Display','Backlit'],['In the box','HDMI, optical and power cables'],['Voltage','110–220V']]},
+ {sku:'RCSB60',b:'rca',cat:'soundbar',name:'30" soundbar 2.0',keys:['60W RMS','Roku TV Ready','HDMI ARC','Bluetooth'],
+  spec:[['Power','60W RMS (120W max)'],['Channels','2.0'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','HDMI ARC, Bluetooth, USB'],['Controls','Touch panel: 4 controls'],['In the box','Remote and wall-mount kit'],['Best for','TVs 32–43"']]},
+ {sku:'RCSB100SW',b:'rca',cat:'soundbar',name:'Soundbar 2.1 with wireless subwoofer',keys:['100W RMS','Wireless sub','Roku TV Ready','HDMI eARC'],
+  spec:[['Power','100W RMS (200W max)'],['Channels','2.1'],['Subwoofer','4", wireless'],['Length','30" (76 cm)'],['TV','Roku TV Ready'],['Connectivity','HDMI eARC, Bluetooth, USB'],['Controls','Top panel: 4 controls'],['Best for','TVs 44" and up']]}
+];
+const CAT_KEYS=['all','party','portable','mini','soundbar'];
+const COUNTRIES=['Antigua and Barbuda','Aruba','Bahamas','Barbados','Belize','Cayman Islands','Curaçao','Dominica','Dominican Republic','Grenada','Guyana','Haiti','Jamaica','St Kitts and Nevis','St Lucia','St Vincent and the Grenadines','Suriname','Trinidad and Tobago','Other'];
+/* ---------- interface text ---------- */
+const UI={
+ en:{reel:'Reel',language:'Language',myQuote:'My quote',forDefault:'Caribbean dealer catalog',preparedFor:'Prepared for',
+  pTag:'Audio catalog · Mr. Kuzman',pDoc:'Audio Catalog · Mr. Kuzman',pTitle:'Choose a brand',
+  pSub:'Explore the models, build your product selection and request a personalized quote from Mr. Kuzman.',
+  explore:'Explore',backPortal:'All brands',inQuoteN:n=>`${n} in your quote`,
+  h1wh:'<span>Westinghouse Audio</span> <span>Ready to sell</span> <span>in the Caribbean.</span>',
+  h1rca:'<span>RCA Audio</span> <span>Ready to sell</span> <span>in the Caribbean.</span>',
+  heroPwh:'Discover the latest Westinghouse Audio collection! Explore our models, build your product selection, specify quantities, and request a personalized quote directly from Mr. Kuzman.',
+  heroPrca:'Discover the latest RCA Audio collection! Explore our models, build your product selection, specify quantities, and request a personalized quote directly from Mr. Kuzman.',
+  seeModels:'See all models',talk:'Talk to Mr. Kuzman',
+  search:'Search',searchPh:'Search models',clearSearch:'Clear search',resultsFor:q=>`Results for “${q}”`,noMatch:q=>`No models match “${q}”.`,
+  favs:'Favorites',fav1:'Favorite',noFavs:'No favorites yet. Tap the ♡ on any model to save it here.',navLabel:'Categories',backTop:'back to top',
+  cats:['All models','Party speakers','Portable speakers','Mini systems','Soundbars'],cat1:['','Party speaker','Portable speaker','Mini system','Soundbar'],
+  catsWh:['All models','Party speakers','Boombox','Mini systems','Soundbars'],cat1Wh:['','Party speaker','Boombox','Mini system','Soundbar'],
+  model:'model',models:'models',priceReq:'Price on request',details:'Details',add:'Add to quote',inQuote:'In quote ✓',
+  contact:'Your sales contact:',
+  legal:'Distributed by Latin Trading Co., Panama. Westinghouse and RCA® are trademarks of their respective owners, used under license.',
+  legalWh:'Distributed by Latin Trading Co., Panama. Westinghouse is a trademark of its owner, used under license.',
+  legalRca:'Distributed by Latin Trading Co., Panama. RCA® is a trademark of its owner, used under license.',
+  proto:'Prototype v3.',
+  bar:(n,u)=>`${n} model${n>1?'s':''} · ${u} units`,review:'Review quote',
+  priceSheet:'Price on request — sent with your quote',
+  inYour:'In your quote — review',photo:'Photo',close:'Close',less:'Less',more:'More',units:'Units',
+  empty:'Your quote is empty.<br>Tap “Add to quote” on any model.',browse:'Browse models',
+  note:'Prices are not shown in the catalog. Mr. Kuzman will reply with prices and availability for these quantities.',
+  name:'Your name',company:'Company',country:'Country',choose:'Choose…',notes:'Notes (optional)',notesPh:'Delivery date, mixed container…',
+  err:f=>'Please add '+f.join(', ')+'.',fName:'your name',fCompany:'company',fCountry:'country',
+  sendWa:'Send quote by WhatsApp',copy:'Copy quote to send by email',email:'Email',copied:'Copied — paste it in an email to ',copyFail:'Could not copy — use WhatsApp instead',
+  sentT:'Quote sent',thanks:'Thank you',sentP:'Mr. Kuzman has your request and will reply with prices, usually within 24 hours.',
+  newQ:'Start a new quote',back:'Back to catalog'},
+ fr:{reel:'Reel',language:'Langue',myQuote:'Mon devis',forDefault:'Catalogue revendeurs Caraïbes',preparedFor:'Préparé pour',
+  pTag:'Catalogue audio · M. Kuzman',pDoc:'Catalogue audio · M. Kuzman',pTitle:'Choisissez une marque',
+  pSub:'Explorez les modèles, composez votre sélection et demandez un devis personnalisé à M. Kuzman.',
+  explore:'Découvrir',backPortal:'Toutes les marques',inQuoteN:n=>`${n} dans votre devis`,
+  h1wh:'<span>Westinghouse Audio</span> <span>Prêt à vendre</span> <span>dans les Caraïbes.</span>',
+  h1rca:'<span>RCA Audio</span> <span>Prêt à vendre</span> <span>dans les Caraïbes.</span>',
+  heroPwh:'Découvrez la toute nouvelle collection Westinghouse Audio ! Explorez nos modèles, composez votre sélection, indiquez les quantités et demandez un devis personnalisé directement à M. Kuzman.',
+  heroPrca:'Découvrez la toute nouvelle collection RCA Audio ! Explorez nos modèles, composez votre sélection, indiquez les quantités et demandez un devis personnalisé directement à M. Kuzman.',
+  seeModels:'Voir tous les modèles',talk:'Contacter M. Kuzman',
+  search:'Rechercher',searchPh:'Rechercher un modèle',clearSearch:'Effacer la recherche',resultsFor:q=>`Résultats pour « ${q} »`,noMatch:q=>`Aucun modèle ne correspond à « ${q} ».`,
+  favs:'Favoris',fav1:'Favori',noFavs:'Aucun favori pour l’instant. Touchez le ♡ d’un modèle pour l’enregistrer ici.',navLabel:'Catégories',backTop:'retour en haut',
+  cats:['Tous les modèles','Enceintes de fête','Enceintes portables','Mini-chaînes','Barres de son'],cat1:['','Enceinte de fête','Enceinte portable','Mini-chaîne','Barre de son'],
+  catsWh:['Tous les modèles','Enceintes de fête','Boombox','Mini-chaînes','Barres de son'],cat1Wh:['','Enceinte de fête','Boombox','Mini-chaîne','Barre de son'],
+  model:'modèle',models:'modèles',priceReq:'Prix sur demande',details:'Détails',add:'Ajouter au devis',inQuote:'Dans le devis ✓',
+  contact:'Votre contact commercial :',
+  legal:'Distribué par Latin Trading Co., Panama. Westinghouse et RCA® sont des marques de leurs propriétaires respectifs, utilisées sous licence.',
+  legalWh:'Distribué par Latin Trading Co., Panama. Westinghouse est une marque de son propriétaire, utilisée sous licence.',
+  legalRca:'Distribué par Latin Trading Co., Panama. RCA® est une marque de son propriétaire, utilisée sous licence.',
+  proto:'Prototype v3.',
+  bar:(n,u)=>`${n} modèle${n>1?'s':''} · ${u} unités`,review:'Voir le devis',
+  priceSheet:'Prix sur demande — envoyé avec votre devis',
+  inYour:'Déjà dans votre devis — voir',photo:'Photo',close:'Fermer',less:'Moins',more:'Plus',units:'Unités',
+  empty:'Votre devis est vide.<br>Touchez « Ajouter au devis » sur un modèle.',browse:'Voir les modèles',
+  note:'Les prix ne sont pas affichés dans le catalogue. M. Kuzman vous répondra avec les prix et la disponibilité pour ces quantités.',
+  name:'Votre nom',company:'Entreprise',country:'Pays',choose:'Choisir…',notes:'Remarques (facultatif)',notesPh:'Date de livraison, conteneur mixte…',
+  err:f=>'Veuillez indiquer '+f.join(', ')+'.',fName:'votre nom',fCompany:'l’entreprise',fCountry:'le pays',
+  sendWa:'Envoyer le devis par WhatsApp',copy:'Copier le devis pour l’envoyer par e-mail',email:'E-mail',copied:'Copié — collez-le dans un e-mail à ',copyFail:'Copie impossible — utilisez WhatsApp',
+  sentT:'Devis envoyé',thanks:'Merci',sentP:'M. Kuzman a reçu votre demande et vous répondra avec les prix, en général sous 24 heures.',
+  newQ:'Nouveau devis',back:'Retour au catalogue'},
+ nl:{reel:'Reel',language:'Taal',myQuote:'Mijn offerte',forDefault:'Dealercatalogus Caribisch gebied',preparedFor:'Opgesteld voor',
+  pTag:'Audiocatalogus · dhr. Kuzman',pDoc:'Audiocatalogus · dhr. Kuzman',pTitle:'Kies een merk',
+  pSub:'Bekijk de modellen, stel uw productselectie samen en vraag een offerte op maat aan bij dhr. Kuzman.',
+  explore:'Bekijken',backPortal:'Alle merken',inQuoteN:n=>`${n} in uw offerte`,
+  h1wh:'<span>Westinghouse Audio</span> <span>Klaar voor verkoop</span> <span>in de Caraïben.</span>',
+  h1rca:'<span>RCA Audio</span> <span>Klaar voor verkoop</span> <span>in de Caraïben.</span>',
+  heroPwh:'Ontdek de nieuwste Westinghouse Audio-collectie! Bekijk onze modellen, stel uw productselectie samen, geef de aantallen op en vraag rechtstreeks bij dhr. Kuzman een offerte op maat aan.',
+  heroPrca:'Ontdek de nieuwste RCA Audio-collectie! Bekijk onze modellen, stel uw productselectie samen, geef de aantallen op en vraag rechtstreeks bij dhr. Kuzman een offerte op maat aan.',
+  seeModels:'Bekijk alle modellen',talk:'Contact met dhr. Kuzman',
+  search:'Zoeken',searchPh:'Zoek een model',clearSearch:'Zoekopdracht wissen',resultsFor:q=>`Resultaten voor “${q}”`,noMatch:q=>`Geen modellen gevonden voor “${q}”.`,
+  favs:'Favorieten',fav1:'Favoriet',noFavs:'Nog geen favorieten. Tik op het ♡ bij een model om het hier te bewaren.',navLabel:'Categorieën',backTop:'terug naar boven',
+  cats:['Alle modellen','Partyspeakers','Draagbare speakers','Minisystemen','Soundbars'],cat1:['','Partyspeaker','Draagbare speaker','Minisysteem','Soundbar'],
+  catsWh:['Alle modellen','Partyspeakers','Boombox','Minisystemen','Soundbars'],cat1Wh:['','Partyspeaker','Boombox','Minisysteem','Soundbar'],
+  model:'model',models:'modellen',priceReq:'Prijs op aanvraag',details:'Details',add:'Toevoegen aan offerte',inQuote:'In offerte ✓',
+  contact:'Uw verkoopcontact:',
+  legal:'Gedistribueerd door Latin Trading Co., Panama. Westinghouse en RCA® zijn merken van hun respectieve eigenaars, gebruikt onder licentie.',
+  legalWh:'Gedistribueerd door Latin Trading Co., Panama. Westinghouse is een merk van de eigenaar, gebruikt onder licentie.',
+  legalRca:'Gedistribueerd door Latin Trading Co., Panama. RCA® is een merk van de eigenaar, gebruikt onder licentie.',
+  proto:'Prototype v3.',
+  bar:(n,u)=>`${n} model${n>1?'len':''} · ${u} stuks`,review:'Offerte bekijken',
+  priceSheet:'Prijs op aanvraag — wordt met uw offerte verstuurd',
+  inYour:'Al in uw offerte — bekijken',photo:'Foto',close:'Sluiten',less:'Minder',more:'Meer',units:'Stuks',
+  empty:'Uw offerte is leeg.<br>Tik op “Toevoegen aan offerte” bij een model.',browse:'Modellen bekijken',
+  note:'Prijzen staan niet in de catalogus. Dhr. Kuzman antwoordt met prijzen en beschikbaarheid voor deze aantallen.',
+  name:'Uw naam',company:'Bedrijf',country:'Land',choose:'Kies…',notes:'Opmerkingen (optioneel)',notesPh:'Leverdatum, gemengde container…',
+  err:f=>'Vul a.u.b. '+f.join(', ')+' in.',fName:'uw naam',fCompany:'het bedrijf',fCountry:'het land',
+  sendWa:'Offerte versturen via WhatsApp',copy:'Offerte kopiëren om te e-mailen',email:'E-mail',copied:'Gekopieerd — plak het in een e-mail aan ',copyFail:'Kopiëren mislukt — gebruik WhatsApp',
+  sentT:'Offerte verstuurd',thanks:'Dank u',sentP:'Dhr. Kuzman heeft uw aanvraag en antwoordt met prijzen, meestal binnen 24 uur.',
+  newQ:'Nieuwe offerte',back:'Terug naar de catalogus'}
+};
+
+/* ---------- product text (English source → translation) ---------- */
+const PH={
+ fr:{'8" party speaker':'Enceinte de fête 8"','10" party speaker':'Enceinte de fête 10"','12" party speaker':'Enceinte de fête 12"','Portable boombox':'Boombox portable','60W mini system':'Mini-chaîne 60 W','100W mini system':'Mini-chaîne 100 W','200W mini system with subwoofer':'Mini-chaîne 200 W avec caisson de basses','Tower mini system':'Mini-chaîne tour','30" soundbar 2.0':'Barre de son 2.0 de 30"','Soundbar 2.1 with wireless subwoofer':'Barre de son 2.1 avec caisson sans fil',
+  'Dual 8" party speaker':'Enceinte de fête 2 × 8"','Triple 8" party speaker':'Enceinte de fête 3 × 8"','Dual 12" party speaker':'Enceinte de fête 2 × 12"','Dual 6.5" party speaker':'Enceinte de fête 2 × 6,5"','Dual 10" party speaker':'Enceinte de fête 2 × 10"','Dual 10" party speaker with spare battery':'Enceinte de fête 2 × 10" avec batterie de rechange','Karaoke tower with smoke machine':'Tour karaoké avec machine à fumée','Aura Set 3-in-1 speaker system':'Aura Set, système d’enceintes 3 en 1','Boombox with spare battery':'Boombox avec batterie de rechange','480W DJ mini system':'Mini-chaîne DJ 480 W','720W DJ mini system with subwoofer':'Mini-chaîne DJ 720 W avec caisson de basses',
+  'Miami Series':'Série Miami','Tokyo Series':'Série Tokyo','Aura Series':'Série Aura','Infinito Series':'Série Infinito',
+  'New':'Nouveau','Best seller':'Meilleure vente','Battery':'Batterie','Wireless mic':'Micro sans fil','Up to 6 h battery':'Jusqu’à 6 h d’autonomie','8" subwoofer':'Caisson 8"','Wireless sub':'Caisson sans fil',
+  'LED display':'Écran LED','1 wireless mic':'1 micro sans fil','2 wireless mics':'2 micros sans fil','Spare battery':'Batterie de rechange','Smoke machine':'Machine à fumée','3-in-1':'3 en 1','DJ scratch knob':'Molette scratch DJ',
+  'Power':'Puissance','Drivers':'Haut-parleurs','Driver':'Haut-parleur','Inputs':'Entrées','Lights':'Éclairage','Bass':'Basses','Karaoke':'Karaoké','Sound':'Son','Remote':'Télécommande','Display':'Écran','Voltage':'Tension','Subwoofer':'Caisson de basses','Channels':'Canaux','Length':'Longueur','Connectivity':'Connectivité','Pairing':'Couplage','Controls':'Commandes',
+  'Cabinet':'Caisson','Playtime':'Autonomie','Multi-speaker':'Multi-enceintes','Water resistance':'Résistance à l’eau','Charging':'Recharge','Mobility':'Mobilité','Effects':'Effets','In the box':'Dans la boîte','Best for':'Idéal pour',
+  'Yes, with TWS pairing':'Oui, avec couplage TWS','Wireless mic included':'Micro sans fil inclus','RGB light ring':'Anneau lumineux RGB','Rechargeable, up to 6 hours':'Rechargeable, jusqu’à 6 heures','Carry handle, stands upright or flat':'Poignée de transport, se pose debout ou à plat','Mic input and recording':'Entrée micro et enregistrement','3 pieces: main unit + 2 speakers':'3 éléments : unité centrale + 2 enceintes','CD, Bluetooth, USB, FM radio':'CD, Bluetooth, USB, radio FM','5-mode EQ':'Égaliseur 5 modes','Yes, bass and treble':'Oui, basses et aigus','4-digit LED':'LED 4 chiffres','EQ modes':'Modes d’égaliseur','Yes':'Oui','Backlit':'Rétroéclairé','2.1, 4 pieces: main unit + 2 speakers + subwoofer':'2.1, 4 éléments : unité centrale + 2 enceintes + caisson','Blue':'Bleu','Single tower cabinet':'Meuble tour unique','EQ':'Égaliseur','No, plug-in':'Non, sur secteur','Touch panel: power, source, volume':'Panneau tactile : marche, source, volume','4", wireless':'4", sans fil','Rechargeable':'Rechargeable',
+  'Yes, TWS with any Miami Series model':'Oui, TWS avec tout modèle de la série Miami','LED, shows artist and song':'LED, affiche l’artiste et le titre','Wood':'Bois','1 wireless mic included':'1 micro sans fil inclus','2 wireless mics included':'2 micros sans fil inclus','RGB perimeter light':'Contour lumineux RGB','10" × 2, rear bass port':'10" × 2, évent de basses arrière','Two 11.1V 6,600mAh packs (spare included)':'Deux batteries 11,1 V 6 600 mAh (rechange incluse)','Wheels and handle':'Roues et poignée','Built-in smoke machine':'Machine à fumée intégrée','USB, TF card':'USB, carte TF','Echo and tone for the mic':'Écho et tonalité du micro','RGB LED':'LED RGB','90W total':'90 W au total','Boombox + 2 detachable satellite speakers':'Boombox + 2 enceintes satellites détachables','Carry handle':'Poignée de transport','Removable 7.4V 6,000mAh + spare battery':'Amovible 7,4 V 6 000 mAh + batterie de rechange','USB, mic input':'USB, entrée micro','Bass and treble, backlit':'Basses et aigus, rétroéclairés','RGB halo':'Halo RGB','6.5" × 2 woofers + 3" × 2 tweeters':'Woofers 6,5" × 2 + tweeters 3" × 2','Bluetooth, USB, FM radio, HDMI ARC':'Bluetooth, USB, radio FM, HDMI ARC','Scratch knob and effect pads':'Molette scratch et pads d’effets','RGB rings with light modes':'Anneaux RGB avec modes d’éclairage','HDMI, optical and power cables':'Câbles HDMI, optique et d’alimentation','4 pieces: main unit + 2 speakers + subwoofer':'4 éléments : unité centrale + 2 enceintes + caisson','Touch panel: 4 controls':'Panneau tactile : 4 commandes','Remote and wall-mount kit':'Télécommande et kit de fixation murale','TVs 32–43"':'Téléviseurs de 32 à 43"','Top panel: 4 controls':'Panneau supérieur : 4 commandes','TVs 44" and up':'Téléviseurs de 44" et plus'},
+ nl:{'8" party speaker':'Partyspeaker 8"','10" party speaker':'Partyspeaker 10"','12" party speaker':'Partyspeaker 12"','Portable boombox':'Draagbare boombox','60W mini system':'Minisysteem 60W','100W mini system':'Minisysteem 100W','200W mini system with subwoofer':'Minisysteem 200W met subwoofer','Tower mini system':'Torenminisysteem','30" soundbar 2.0':'Soundbar 2.0 van 30"','Soundbar 2.1 with wireless subwoofer':'Soundbar 2.1 met draadloze subwoofer',
+  'Dual 8" party speaker':'Partyspeaker 2 × 8"','Triple 8" party speaker':'Partyspeaker 3 × 8"','Dual 12" party speaker':'Partyspeaker 2 × 12"','Dual 6.5" party speaker':'Partyspeaker 2 × 6,5"','Dual 10" party speaker':'Partyspeaker 2 × 10"','Dual 10" party speaker with spare battery':'Partyspeaker 2 × 10" met reserveaccu','Karaoke tower with smoke machine':'Karaoketoren met rookmachine','Aura Set 3-in-1 speaker system':'Aura Set, 3-in-1-speakersysteem','Boombox with spare battery':'Boombox met reserveaccu','480W DJ mini system':'DJ-minisysteem 480W','720W DJ mini system with subwoofer':'DJ-minisysteem 720W met subwoofer',
+  'Miami Series':'Miami-serie','Tokyo Series':'Tokyo-serie','Aura Series':'Aura-serie','Infinito Series':'Infinito-serie',
+  'New':'Nieuw','Best seller':'Bestseller','Battery':'Accu','Wireless mic':'Draadloze microfoon','Up to 6 h battery':'Tot 6 uur accu','8" subwoofer':'Subwoofer 8"','Wireless sub':'Draadloze sub',
+  'LED display':'Led-display','1 wireless mic':'1 draadloze microfoon','2 wireless mics':'2 draadloze microfoons','Spare battery':'Reserveaccu','Smoke machine':'Rookmachine','DJ scratch knob':'DJ-scratchknop',
+  'Power':'Vermogen','Inputs':'Ingangen','Microphone':'Microfoon','Lights':'Verlichting','Bass':'Bas','Design':'Ontwerp','Format':'Opbouw','Sources':'Bronnen','Sound':'Geluid','Remote':'Afstandsbediening','Voltage':'Spanning','Channels':'Kanalen','Length':'Lengte','Connectivity':'Connectiviteit','Pairing':'Koppelen','Controls':'Bediening',
+  'Cabinet':'Behuizing','Playtime':'Speelduur','Multi-speaker':'Meerdere speakers','Water resistance':'Waterbestendigheid','Charging':'Opladen','Mobility':'Mobiliteit','Effects':'Effecten','In the box':'In de doos','Best for':'Ideaal voor',
+  'Yes, with TWS pairing':'Ja, met TWS-koppeling','Wireless mic included':'Draadloze microfoon inbegrepen','RGB light ring':'RGB-lichtring','Rechargeable, up to 6 hours':'Oplaadbaar, tot 6 uur','Carry handle, stands upright or flat':'Draagbeugel, staand of liggend te plaatsen','Mic input and recording':'Microfooningang en opnemen','3 pieces: main unit + 2 speakers':'3 delen: hoofdunit + 2 speakers','CD, Bluetooth, USB, FM radio':'CD, Bluetooth, USB, FM-radio','5-mode EQ':'Equalizer met 5 standen','Yes, bass and treble':'Ja, bas en treble','4-digit LED':'4-cijferige led','EQ modes':'Equalizerstanden','Yes':'Ja','Backlit':'Verlicht','2.1, 4 pieces: main unit + 2 speakers + subwoofer':'2.1, 4 delen: hoofdunit + 2 speakers + subwoofer','Blue':'Blauw','Single tower cabinet':'Eén torenkast','EQ':'Equalizer','No, plug-in':'Nee, op netstroom','Touch panel: power, source, volume':'Aanraakpaneel: aan/uit, bron, volume','4", wireless':'4", draadloos','Rechargeable':'Oplaadbaar',
+  'Yes, TWS with any Miami Series model':'Ja, TWS met elk model uit de Miami-serie','LED, shows artist and song':'Led, toont artiest en nummer','Wood':'Hout','1 wireless mic included':'1 draadloze microfoon inbegrepen','2 wireless mics included':'2 draadloze microfoons inbegrepen','RGB perimeter light':'RGB-randverlichting','10" × 2, rear bass port':'10" × 2, baspoort achter','Two 11.1V 6,600mAh packs (spare included)':'Twee accu’s 11,1V 6.600mAh (reserve inbegrepen)','Wheels and handle':'Wieltjes en handgreep','Built-in smoke machine':'Ingebouwde rookmachine','USB, TF card':'USB, TF-kaart','Echo and tone for the mic':'Echo en toon voor de microfoon','RGB LED':'RGB-led','90W total':'90W totaal','Boombox + 2 detachable satellite speakers':'Boombox + 2 afneembare satellietspeakers','Carry handle':'Draagbeugel','Removable 7.4V 6,000mAh + spare battery':'Uitneembaar 7,4V 6.000mAh + reserveaccu','USB, mic input':'USB, microfooningang','Bass and treble, backlit':'Bas en treble, verlicht','RGB halo':'RGB-halo','6.5" × 2 woofers + 3" × 2 tweeters':'Woofers 6,5" × 2 + tweeters 3" × 2','Bluetooth, USB, FM radio, HDMI ARC':'Bluetooth, USB, FM-radio, HDMI ARC','Scratch knob and effect pads':'Scratchknop en effectpads','RGB rings with light modes':'RGB-ringen met lichtmodi','HDMI, optical and power cables':'HDMI-, optische en voedingskabels','4 pieces: main unit + 2 speakers + subwoofer':'4 delen: hoofdunit + 2 speakers + subwoofer','Touch panel: 4 controls':'Aanraakpaneel: 4 knoppen','Remote and wall-mount kit':'Afstandsbediening en wandmontageset','TVs 32–43"':'Tv’s van 32–43"','Top panel: 4 controls':'Bovenpaneel: 4 knoppen','TVs 44" and up':'Tv’s vanaf 44"'}
+};
+/* patterns for numbers inside text: "Rechargeable 7.4V …", "Up to 13 hours", "Up to 30 h battery" */
+const RX={
+ fr:[[/^Rechargeable (\d.*)$/,m=>'Rechargeable '+m[1]],[/^Up to (\d+) hours$/,m=>`Jusqu’à ${m[1]} heures`],[/^Up to (\d+) h battery$/,m=>`Jusqu’à ${m[1]} h d’autonomie`]],
+ nl:[[/^Rechargeable (\d.*)$/,m=>'Oplaadbaar '+m[1]],[/^Up to (\d+) hours$/,m=>`Tot ${m[1]} uur`],[/^Up to (\d+) h battery$/,m=>`Tot ${m[1]} uur accu`]]
+};
+const LANGS=['en','fr','nl'];
+const $=id=>document.getElementById(id), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bySku=Object.fromEntries(P.map(p=>[p.sku,p]));
+const MEDIA=Object.assign({"WBS860B":{"c":"g1","g":[["g1",1400,1400],["g2",1400,1400],["g3",1045,1400],["g4",781,1400]],"r":0},"WBS1080B":{"c":"g1","g":[["g1",1400,1400],["g2",1045,1400],["g3",781,1400]],"r":0},"WBS12100B":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788]],"r":2},"WHBB6540":{"c":"g2","g":[["g1",1400,788],["g2",1400,781],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788]],"r":0},"WHMC100":{"c":"g2","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788]],"r":1},"WHMC200":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788]],"r":1},"WHMC60":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788]],"r":1},"WHMCT60":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788]],"r":1},"WHSB100SW":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788]],"r":1},"WHSB60":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788]],"r":1}},{"RCTS830":{"c":"g1","g":[["g1",1400,781],["g2",1400,781],["g3",1400,781],["g4",1400,792],["g5",1400,781],["g6",1400,781],["g7",1400,781],["g8",1400,1400],["g9",855,1400]],"r":1},"RCTS860":{"c":"g1","g":[["g1",1400,781],["g2",1400,781],["g3",1400,781],["g4",1400,781],["g5",1400,781],["g6",1400,781],["g7",1400,781],["g8",1400,1400],["g9",1400,1400],["g10",1400,1400],["g11",1400,1400]],"r":2},"RCTS890":{"c":"g1","g":[["g1",1400,781],["g2",1400,781],["g3",1400,781],["g4",1400,781],["g5",1400,781],["g6",1400,781],["g7",1400,781],["g8",1400,1400]],"r":1,"rv":["MIAMI-family-reel"]},"RCTS1260":{"c":"g1","g":[["g1",1400,781],["g2",1400,781],["g3",1400,781],["g4",1400,781],["g5",1400,781],["g6",1400,781],["g7",1400,781],["g8",1400,781],["g9",1400,1400]],"r":2},"RCTS12120":{"c":"g1","g":[["g1",1400,781],["g2",1400,781],["g3",1400,781],["g4",1400,781],["g5",1400,781],["g6",1400,1400],["g7",1400,1400],["g8",1400,781],["g9",1400,781],["g10",1400,1400],["g11",1400,1400],["g12",1400,1400],["g13",1400,1400]],"r":1,"rv":["MIAMI-family-reel"]},"RCTS6540R":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1260,720]],"r":3},"RCTS860R":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",663,1400],["g9",752,1400],["g10",1400,788],["g11",1400,788],["g12",933,1400],["g13",1061,1400]],"r":3},"RCTS10100R":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788],["g11",800,800]],"r":2},"RCBS15":{"c":"g1","g":[["g1",1400,788],["g2",1400,933],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,875],["g10",1400,1399],["g11",934,1400],["g12",1400,1263]],"r":2},"RCBS90":{"c":"g1","g":[["g1",1400,792],["g2",1400,1400],["g3",1400,792],["g4",1400,788],["g5",1400,788],["g6",1400,792],["g7",1400,792],["g8",1400,1120],["g9",1400,1120],["g10",1400,1158],["g11",933,1400],["g12",1048,1400]],"r":1},"RCBS6560":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",756,1400],["g10",1008,1400],["g11",1400,787],["g12",1400,787]],"r":2},"RCTS10100":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",933,1400],["g11",860,1400],["g12",1400,1400]],"r":2},"RCSS1280":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788],["g11",1400,788],["g12",1400,788]],"r":4},"RCMC480":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788],["g11",1400,599],["g12",1400,788]],"r":2},"RCMC720":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,788],["g10",1400,788],["g11",1400,724]],"r":1},"RCSB60":{"c":"g1","g":[["g1",1400,788],["g2",1400,788],["g3",1400,788],["g4",1400,788],["g5",1400,788],["g6",1400,788],["g7",1400,788],["g8",1400,765],["g9",1400,765],["g10",1400,765]],"r":2},"RCSB100SW":{"c":"g1","g":[["g1",1400,781],["g2",1400,781],["g3",1400,781],["g4",1400,781],["g5",1400,781],["g6",1400,788],["g7",1400,788],["g8",1400,788],["g9",1400,765],["g10",1400,765],["g11",1400,765],["g12",1400,747]],"r":1}});
+const cover=p=>`c/${p.sku}/${MEDIA[p.sku].c}.webp`;
+
+let lang='en';
+try{
+  const q=new URLSearchParams(location.search).get('lang');
+  const s=localStorage.getItem('wh-lang');
+  const nav=(navigator.language||'en').slice(0,2).toLowerCase();
+  lang=[q,s,nav].find(x=>LANGS.includes(x))||'en';
+}catch(e){}
+const t=k=>UI[lang][k]??UI.en[k];
+/* keep "3-in-1" / "3 en 1" together on one line */
+const keep=s=>String(s).replace(/(\d)-in-(\d)/g,'$1‑in‑$2').replace(/(\d) en (\d)/g,'$1 en $2');
+const tr0=s=>{ if(lang==='en') return s; const d=PH[lang]; if(d[s]) return d[s];
+  for(const [r,f] of RX[lang]){ const m=String(s).match(r); if(m) return f(m); } return s; };
+const tr=s=>keep(tr0(s));
+
+let client='';
+const h=(location.hash||'').replace('#','');
+const qp=new URLSearchParams(location.search).get('c');
+if(qp) client=qp; else if(h.startsWith('for-')) client=h.slice(4).split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+
+const brandFromUrl=()=>{try{const b=new URLSearchParams(location.search).get('b');return b==='wh'||b==='rca'?b:'all'}catch(e){return 'all'}};
+let brand=brandFromUrl();
+
+/* alerts to Mr. Kuzman: one when the catalog opens, a visit summary when the client leaves, and every quote.
+   Our own devices opt out once with ?yo (and back in with ?yo=off). */
+const MUTE='kz-mute';
+try{const y=new URLSearchParams(location.search).get('yo'); if(y!==null){ if(y==='off'||y==='0') localStorage.removeItem(MUTE); else localStorage.setItem(MUTE,'1'); }}catch(e){}
+const muted=(()=>{try{return localStorage.getItem(MUTE)==='1'}catch(e){return false}})();
+const visit={t0:Date.now(),views:{},likes:{},brands:new Set(brand==='all'?[]:[brand]),dirty:false};
+function post(type,data,beacon){
+  if(!CFG.api||muted) return;
+  const body=JSON.stringify({type,client,lang,at:new Date().toISOString(),...data});
+  try{
+    if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(CFG.api,new Blob([body],{type:'text/plain'}))) return;
+    fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain'},body,keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+function notify(type,data){
+  if(type==='view'){ visit.views[data.sku]=(visit.views[data.sku]||0)+1; visit.brands.add(data.brand); visit.dirty=true; return; }
+  if(type==='like'){ if(data.on) visit.likes[data.sku]=1; else delete visit.likes[data.sku]; visit.dirty=true; return; }
+  if(type==='brand'){ if(data.brand!=='all') visit.brands.add(data.brand); return; }
+  post(type,data);
+}
+function flushVisit(){
+  if(!visit.dirty) return; visit.dirty=false;
+  post('summary',{brand,views:visit.views,likes:Object.keys(visit.likes),brands:[...visit.brands],secs:Math.round((Date.now()-visit.t0)/1000)},true);
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushVisit(); });
+addEventListener('pagehide',flushVisit);
+{ /* one open alert per client every 30 minutes, so reloads don't flood the inbox */
+  const k='kz-open:'+(client||'-'); let last=0;
+  try{last=+localStorage.getItem(k)||0}catch(e){}
+  if(Date.now()-last>30*60e3){ notify('open',{page:location.href,brand}); if(CFG.api&&!muted) try{localStorage.setItem(k,String(Date.now()))}catch(e){} }
+}
+
+/* every brand keeps its own quote and its own favorites — the brands never mix */
+const carts={wh:{},rca:{}}, favsB={wh:new Set(),rca:new Set()};
+let form={name:'',company:client,country:'',notes:''};
+{
+  const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const take=o=>{ if(o&&typeof o==='object') for(const [s,q] of Object.entries(o)){ const p=bySku[s]; if(p&&q>0&&!carts[p.b][s]) carts[p.b][s]=Math.round(q); } };
+  const w=ld('wh-quote'), r=ld('rca-quote');
+  if(r) take(r.cart);
+  if(w){ take(w.cart); if(w.form) form={...form,...w.form}; }      /* an older shared quote: each model goes back to its own brand */
+  [ld('wh-favs'),ld('rca-favs')].forEach(f=>Array.isArray(f)&&f.forEach(s=>{const p=bySku[s]; if(p) favsB[p.b].add(s)}));
+}
+const save=()=>{try{localStorage.setItem('wh-quote',JSON.stringify({cart:carts.wh,form}));localStorage.setItem('rca-quote',JSON.stringify({cart:carts.rca}))}catch(e){}};
+const saveFavs=()=>{try{localStorage.setItem('wh-favs',JSON.stringify([...favsB.wh]));localStorage.setItem('rca-favs',JSON.stringify([...favsB.rca]))}catch(e){}};
+save(); saveFavs();
+const curCart=()=>carts[brand]||{};
+const curFavs=()=>favsB[brand]||new Set();
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+let query='';
+const RM=matchMedia('(prefers-reduced-motion: reduce)'), smooth=()=>RM.matches?'auto':'smooth';
+const MOB=matchMedia('(max-width:959px)');
+const catsOf=b=>b==='wh'?t('catsWh'):t('cats');
+const cat1Of=b=>b==='wh'?t('cat1Wh'):t('cat1');
+const catLine=p=>cat1Of(p.b)[CAT_KEYS.indexOf(p.cat)]+(p.ser?' · '+tr(p.ser):'');
+/* search: every word must appear in the model's text (SKU, series, name, category, highlights, specs) in English and the catalog language */
+const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[“”″]/g,'"').replace(/‑/g,'-').replace(/ /g,' ');
+const IDX={};
+function idx(p){
+  const k=lang+':'+p.sku; if(IDX[k]) return IDX[k];
+  const ci=CAT_KEYS.indexOf(p.cat), E=UI.en, ec=p.b==='wh'?[E.catsWh[ci],E.cat1Wh[ci]]:[E.cats[ci],E.cat1[ci]], bits=[p.sku,p.name,tr(p.name),...ec,catsOf(p.b)[ci],cat1Of(p.b)[ci]];
+  if(p.ser) bits.push(p.ser,tr(p.ser));
+  if(p.badge) bits.push(p.badge,tr(p.badge));
+  p.keys.forEach(x=>bits.push(x,tr(x)));
+  p.spec.forEach(([a,b])=>{ if(!/^No\b/.test(b)) bits.push(a,b,tr(a),tr(b)); });
+  return IDX[k]=norm(bits.join(' | '));
+}
+const hit=(p,q)=>norm(q).split(/\s+/).filter(Boolean).every(w=>idx(p).includes(w));
+const units=()=>Object.values(curCart()).reduce((a,b)=>a+b,0);
+const waLink=text=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(text);
+const LANG_NAME={en:'English',fr:'Français',nl:'Nederlands'};
+function brandHref(b){
+  try{const u=new URL(location.href); if(b==='all') u.searchParams.delete('b'); else u.searchParams.set('b',b);
+    return (u.search||'?')+(u.hash.startsWith('#for-')?u.hash:'');}catch(e){return b==='all'?'?':'?b='+b}
+}
+
+/* messages to Mr. Kuzman: always English, with the client's catalog language noted */
+function heroMsg(){
+  return `Hello Mr. Kuzman, I'm looking at the ${brand==='all'?'':BN[brand]+' '}audio catalog${client?` (${client})`:''} and have a question.`+(lang!=='en'?`\n(Catalog language: ${LANG_NAME[lang]})`:'');
+}
+function quoteText(){
+  const lines=Object.entries(curCart()).map(([s,q])=>`• ${q} × ${s} — ${bySku[s].name}`).join('\n');
+  return `Hello Mr. Kuzman, I'd like a price quote for these ${BN[brand]} audio models:\n\n${lines}\n\nName: ${form.name}\nCompany: ${form.company}\nCountry: ${form.country}`+(form.notes?`\nNotes: ${form.notes}`:'')+(lang!=='en'?`\nCatalog language: ${LANG_NAME[lang]}`:'')+`\n\nSent from the ${BN[brand]} catalog`;
+}
+
+let cat='all';
+function applyStatic(){
+  document.documentElement.lang=lang;
+  $('langSel').value=lang;
+  $$('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  $$('[data-ih]').forEach(el=>el.innerHTML=t(el.dataset.ih));
+  $$('.for').forEach(el=>el.textContent=client?t('preparedFor')+' '+client:t('forDefault'));
+  $('shClose').setAttribute('aria-label',t('close'));
+  $('q').placeholder=t('searchPh'); $('q').setAttribute('aria-label',t('search'));
+  $('srchBtn').setAttribute('aria-label',t('search')); $('srchBtn').title=t('search');
+  $('qClr').setAttribute('aria-label',t('clearSearch'));
+  $('secClear').textContent=t('clearSearch');
+  renderBrand();
+}
+function renderBrand(){
+  document.documentElement.setAttribute('data-brand',brand);
+  $$('a[data-brand-go]').forEach(a=>a.href=brandHref(a.dataset.brandGo));
+  document.title=brand==='all'?t('pDoc'):`${BN[brand]} Audio Catalog`;
+  $('logo').setAttribute('aria-label',(BN[brand]||'')+' — '+t('backTop'));
+  $$('[data-wa]').forEach(a=>a.href=waLink(heroMsg()));
+  $('legal').textContent=brand==='wh'?t('legalWh'):brand==='rca'?t('legalRca'):t('legal');
+  $$('[data-n]').forEach(el=>{const k=P.filter(p=>p.b===el.dataset.n).length;el.textContent=k+' '+t('models')});
+  $$('[data-qn]').forEach(el=>{const n=Object.keys(carts[el.dataset.qn]).length;el.hidden=!n;el.textContent=n?t('inQuoteN')(n):''});
+}
+function buildNav(){
+  const cs=catsOf(brand);
+  $('navi').innerHTML=CAT_KEYS.map((k,i)=>`<button class="nv" data-c="${k}">${cs[i]}</button>`).join('');
+  $('nav').setAttribute('aria-label',t('navLabel'));
+  renderNav(); navFade();
+}
+function renderNav(){
+  $$('#navi .nv').forEach(b=>b.setAttribute('aria-pressed',String(!query&&b.dataset.c===cat)));
+  renderFav();
+}
+function navFade(){
+  const n=$('navi'), max=n.scrollWidth-n.clientWidth;
+  n.classList.toggle('fl',n.scrollLeft>2); n.classList.toggle('fr',n.scrollLeft<max-2);
+}
+function keepInView(a){
+  const n=$('navi'), r=a.getBoundingClientRect(), nr=n.getBoundingClientRect();
+  if(r.left<nr.left+24) n.scrollBy({left:r.left-nr.left-40,behavior:smooth()});
+  else if(r.right>nr.right-24) n.scrollBy({left:r.right-nr.right+40,behavior:smooth()});
+}
+function renderFav(){
+  const n=curFavs().size, b=$('favBtn');
+  $('favCnt').textContent=n; $('favCnt').hidden=!n;
+  b.setAttribute('aria-pressed',String(cat==='fav'&&!query));
+  b.setAttribute('aria-label',t('favs')+(n?` (${n})`:'')); b.title=t('favs');
+}
+/* only the open brand's models, never the other brand's */
+function listNow(){
+  const mine=P.filter(p=>p.b===brand);
+  if(query) return mine.filter(p=>hit(p,query));
+  if(cat==='fav') return mine.filter(p=>curFavs().has(p.sku));
+  return mine.filter(p=>cat==='all'||p.cat===cat);
+}
+function filterGrid(){
+  const list=listNow(), vis=new Set(list.map(p=>p.sku)), n=list.length;
+  $$('#grid .card').forEach(c=>c.hidden=!vis.has(c.dataset.sku));
+  $('secTitle').textContent=query?t('resultsFor')(query):cat==='fav'?t('favs'):catsOf(brand)[CAT_KEYS.indexOf(cat)];
+  $('secCount').textContent=n+' '+(n===1?t('model'):t('models'));
+  $('secClear').hidden=!query;
+  const none=$('none'); if(!none) return;
+  none.hidden=!!n;
+  none.innerHTML=n?'':`<p>${query?esc(t('noMatch')(query)):t('noFavs')}</p><button class="btn pri" data-c="all">${t('seeModels')}</button>`;
+}
+function cardHTML(p){
+  const inQ=!!carts[p.b][p.sku];
+  return `
+   <article class="card" data-sku="${p.sku}">
+     <button class="ph" data-open="${p.sku}" aria-label="${t('details')} ${p.sku}">${p.badge?`<span class="badge">${tr(p.badge)}</span>`:''}<img src="${cover(p)}" alt="${BN[p.b]} ${p.sku} ${esc(tr(p.name))}" loading="lazy">${MEDIA[p.sku].r?`<span class="vchip">▶ ${t('reel')}</span>`:''}</button>
+     <button class="hrt" data-fav="${p.sku}" aria-pressed="${favsB[p.b].has(p.sku)}" aria-label="${t('fav1')} ${p.sku}" title="${t('fav1')}">${HEART}</button>
+     <div class="bd">
+       <span class="cat">${esc(catLine(p))}</span>
+       <h3>${p.sku}</h3>
+       <div>${esc(tr(p.name))}</div>
+       <ul class="keys">${p.keys.map(k=>`<li>${esc(tr(k))}</li>`).join('')}</ul>
+       <span class="price">${t('priceReq')}</span>
+       <div class="row">
+         <button class="more" data-open="${p.sku}">${t('details')}</button>
+         <button class="add ${inQ?'in':''}" data-add="${p.sku}">${inQ?t('inQuote'):t('add')}</button>
+       </div>
+     </div>
+   </article>`;
+}
+function renderGrid(){
+  $('grid').innerHTML=brand==='all'?'':`<div class="grid">${P.filter(p=>p.b===brand).map(cardHTML).join('')}</div><div class="none" id="none" hidden></div>`;
+  filterGrid();
+}
+function renderBar(){
+  const n=Object.keys(curCart()).length;
+  $('cnt').textContent=n;
+  $('openQuote').classList.toggle('zero',!n);
+  $('openQuote').setAttribute('aria-label',t('myQuote')+' ('+n+')');
+  $('bar').classList.toggle('on',brand!=='all'&&n>0);
+  $('barText').textContent=n?t('bar')(n,units()):'';
+}
+function refresh(){renderGrid();renderNav();renderBar();renderBrand();save()}
+function setCat(c){
+  cat=c; clearQuery(false); closeSearch();
+  renderNav(); filterGrid();
+  const a=document.querySelector('#navi .nv[aria-pressed="true"]'); if(a) keepInView(a);
+  toCatalog();
+}
+/* open a door (or come back to the portal); the browser Back button returns to the portal */
+function setBrand(b,{push=true}={}){
+  if(!BRANDS.includes(b)) b='all';
+  const changed=b!==brand; brand=b; cat='all';
+  if($('sheet').classList.contains('on')) closeSheet();
+  clearQuery(false); closeSearch();
+  if(push&&changed){try{const u=new URL(location.href); if(b==='all') u.searchParams.delete('b'); else u.searchParams.set('b',b); history.pushState({b},'',u.href)}catch(e){}}
+  renderBrand(); buildNav(); renderGrid(); renderBar();
+  if(changed){ notify('brand',{brand:b}); scrollTo({top:0,behavior:'auto'}); }
+}
+addEventListener('popstate',()=>setBrand(brandFromUrl(),{push:false}));
+function toCatalog(){
+  const el=$('catalog'), pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0, top=el.getBoundingClientRect().top;
+  if(top>innerHeight*0.55||top<pad-4) el.scrollIntoView({behavior:smooth(),block:'start'});
+}
+function toggleFav(sku){
+  const set=favsB[bySku[sku].b], on=!set.has(sku); on?set.add(sku):set.delete(sku); saveFavs();
+  notify('like',{sku,brand:bySku[sku].b,on});
+  $$(`[data-fav="${sku}"]`).forEach(b=>{b.setAttribute('aria-pressed',String(on));b.classList.remove('pop');if(on){void b.offsetWidth;b.classList.add('pop')}});
+  renderFav(); filterGrid();
+}
+function clearQuery(render=true){query='';$('q').value='';$('srch').classList.remove('has');if(render){renderNav();filterGrid()}}
+function openSearch(){$('top').classList.add('searching');$('srchBtn').setAttribute('aria-expanded','true');$('q').focus()}
+function closeSearch(){$('top').classList.remove('searching');$('srchBtn').setAttribute('aria-expanded','false')}
+
+let lastFocus=null, view=null, cur=null;
+function openSheet(title,html,kind='',b=''){
+  const sh=$('sheet');
+  sh.classList.toggle('wide',kind==='product');
+  if(b) sh.setAttribute('data-b',b); else sh.removeAttribute('data-b');
+  if(!sh.classList.contains('on')) lastFocus=document.activeElement;
+  $('shTitle').textContent=title;$('shBody').innerHTML=html;
+  sh.classList.add('on');$('scrim').classList.add('on');sh.scrollTop=0;sh.focus({preventScroll:true});
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  view=null; cur=null;
+  $('sheet').removeAttribute('data-b');
+  $('sheet').classList.remove('on');$('scrim').classList.remove('on');document.body.style.overflow='';
+  if(lastFocus) lastFocus.focus();
+}
+
+/* reel file stem: own reels are vid/SKU-reel, -reel2…; MEDIA[sku].rv can point a slot at a shared reel (e.g. the Miami family reel) */
+const reelStem=(sku,i)=>(MEDIA[sku].rv&&MEDIA[sku].rv[i])||(sku+'-reel'+(i?i+1:''));
+function openProduct(sku){
+  view={k:'product',sku};
+  const p=bySku[sku], m=MEDIA[sku];
+  notify('view',{sku,brand:p.b});
+  /* reel thumbs use their poster; photo thumbs come from one sprite per model (c/SKU/s.webp, 96×56 cells) */
+  const th=(key,label,inner,style='')=>`<button class="th${inner?' rl':''}" data-m="${key}" aria-label="${esc(label)}"${style?` style="${style}"`:''}>${inner}</button>`;
+  const first='g:'+Math.max(0,m.g.findIndex(g=>g[0]===m.c));
+  openSheet(p.sku,`
+    <div class="pmedia"><div class="viewer" id="viewer"></div>
+    <div class="strip">
+      ${Array.from({length:m.r},(_,i)=>th('reel:'+i,t('reel')+(m.r>1?' '+(i+1):''),`<img src="vid/${reelStem(sku,i)}-poster.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶ ${t('reel')}</span>`)).join('')}
+      ${m.g.map((g,i)=>th('g:'+i,t('photo')+' '+(i+1),'',`background-image:url(c/${sku}/s.webp);background-size:${m.g.length*96}px 56px;background-position:${-i*96}px 0`)).join('')}
+    </div></div>
+    <div class="pinfo"><div class="ttl"><span class="cat">${esc(catLine(p))}</span><h3>${esc(tr(p.name))}</h3><span class="price">${t('priceSheet')}</span></div>
+    <div class="act"><button class="btn b" data-add="${p.sku}" data-then="quote">${carts[p.b][p.sku]?t('inYour'):t('add')}</button><button class="hb" data-fav="${p.sku}" aria-pressed="${favsB[p.b].has(p.sku)}" aria-label="${t('fav1')} ${p.sku}" title="${t('fav1')}">${HEART}</button></div>
+    <table class="spec"><tbody>${p.spec.map(([k,v])=>`<tr><td>${esc(tr(k))}</td><td>${esc(tr(v))}</td></tr>`).join('')}</tbody></table></div>
+  `,'product',p.b);
+  show(sku,first);
+}
+function fitViewer(){
+  const v=$('viewer'); if(!v||!cur) return;
+  const sh=$('sheet'), body=$('shBody'), W=v.clientWidth||600;
+  let maxH=innerHeight*0.62;
+  if(getComputedStyle(body).display==='grid'){
+    const strip=body.querySelector('.strip'), head=sh.querySelector('.sh-h');
+    maxH=sh.clientHeight-(head?head.offsetHeight:0)-(strip?strip.offsetHeight:0)-64;
+  }
+  v.style.height=Math.round(Math.max(150,Math.min(maxH,W*cur.h/cur.w)))+'px';
+}
+function show(sku,key){
+  const m=MEDIA[sku], v=$('viewer'); if(!v) return;
+  const [kind,i]=key.split(':'); let w,h;
+  if(kind==='reel'){
+    const f='vid/'+reelStem(sku,+i);
+    w=9;h=16; v.innerHTML=`<video src="${f}.mp4" poster="${f}-poster.jpg" controls playsinline loop preload="metadata"></video>`;
+  } else {
+    const it=m.g[+i]; if(!it) return;
+    w=it[1];h=it[2]; v.innerHTML=`<img src="c/${sku}/${it[0]}.webp" alt="">`;
+  }
+  cur={w,h}; fitViewer();
+  $$('#shBody .th').forEach(b=>b.classList.toggle('on',b.dataset.m===key));
+  const vid=v.querySelector('video'); if(vid){ try{ const pr=vid.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){} }
+}
+function openQuote(){
+  if(brand==='all') return;
+  view={k:'quote'};
+  const items=Object.entries(curCart());
+  if(!items.length){openSheet(t('myQuote'),`<p class="empty">${t('empty')}</p><button class="btn b" data-close>${t('browse')}</button>`,'',brand);return}
+  openSheet(t('myQuote'),`
+    ${items.map(([s,q])=>`<div class="qi"><img src="${cover(bySku[s])}" alt=""><div><b>${s}</b><small>${esc(tr(bySku[s].name))}</small></div>
+      <div class="step"><button data-dq="${s}" data-d="-1" aria-label="${t('less')}">−</button><input inputmode="numeric" data-q="${s}" value="${q}" aria-label="${t('units')} ${s}"><button data-dq="${s}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')}
+    <div class="note">${t('note')}</div>
+    <label class="f">${t('name')}<input id="fName" autocomplete="name" value="${esc(form.name)}"></label>
+    <label class="f">${t('company')}<input id="fCompany" autocomplete="organization" value="${esc(form.company)}"></label>
+    <label class="f">${t('country')}<select id="fCountry"><option value="">${t('choose')}</option>${COUNTRIES.map(c=>`<option ${c===form.country?'selected':''}>${c}</option>`).join('')}</select></label>
+    <label class="f">${t('notes')}<textarea id="fNotes" rows="2" placeholder="${esc(t('notesPh'))}">${esc(form.notes)}</textarea></label>
+    <div class="err" id="err" role="alert"></div>
+    <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">${t('sendWa')}</a>
+    <button class="btn g" id="copyQ">${t('copy')}</button>
+    <p class="sample" style="margin:0">${t('email')}: ${CFG.email}</p>
+  `,'',brand);
+  syncWa();
+}
+function readForm(){
+  if(!$('fName')) return;
+  form.name=$('fName').value.trim();form.company=$('fCompany').value.trim();form.country=$('fCountry').value;form.notes=$('fNotes').value.trim();save();
+}
+function valid(){
+  readForm();
+  const miss=[!form.name&&t('fName'),!form.company&&t('fCompany'),!form.country&&t('fCountry')].filter(Boolean);
+  $('err').textContent=miss.length?t('err')(miss):'';
+  return !miss.length;
+}
+function syncWa(){readForm();const a=$('sendWa');if(a)a.href=waLink(quoteText())}
+function sent(via){
+  notify('quote',{via,brand,items:curCart(),form});
+  view={k:'sent'};
+  openSheet(t('sentT'),`<div class="done"><div class="ok">✓</div><h3 style="font-size:30px">${t('thanks')}${form.name?', '+esc(form.name.split(' ')[0]):''}</h3>
+   <p>${t('sentP')}</p></div>
+   <button class="btn b" data-new>${t('newQ')}</button><button class="btn g" data-close>${t('back')}</button>`,'',brand);
+}
+function setLang(l){
+  lang=l; try{localStorage.setItem('wh-lang',l)}catch(e){}
+  readForm(); applyStatic(); buildNav(); refresh();
+  if(view&&view.k==='product') openProduct(view.sku);
+  else if(view&&view.k==='quote') openQuote();
+}
+
+$('langSel').addEventListener('change',e=>setLang(e.target.value));
+const narrow=matchMedia('(max-width:720px)');
+const labelLangs=()=>[...$('langSel').options].forEach(o=>o.textContent=narrow.matches?o.value.toUpperCase():LANG_NAME[o.value]);
+labelLangs(); narrow.addEventListener('change',labelLangs);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.fav){toggleFav(b.dataset.fav);return}
+  if(b.dataset.brandGo){e.preventDefault();setBrand(b.dataset.brandGo);return}
+  if(b.dataset.c){e.preventDefault();setCat(b.dataset.c);return}
+  if(b.id==='favBtn'){setCat(cat==='fav'&&!query?'all':'fav');return}
+  if(b.id==='logo'){e.preventDefault();closeSearch();scrollTo({top:0,behavior:smooth()});return}
+  if(b.dataset.open){openProduct(b.dataset.open);return}
+  if(b.dataset.add){const s=b.dataset.add, c=carts[bySku[s].b];if(!c[s])c[s]=10;refresh();
+     if(b.dataset.then==='quote'){openQuote();return}
+     if(!b.closest('.sheet'))return;}
+  if(b.dataset.m){show($('shTitle').textContent,b.dataset.m);return}
+  if(b.dataset.dq){const s=b.dataset.dq, c=carts[bySku[s].b];c[s]=Math.max(0,(c[s]||0)+Number(b.dataset.d));if(!c[s])delete c[s];readForm();refresh();openQuote();return}
+  if(b.id==='sendWa'){if(!valid()){e.preventDefault();return}syncWa();setTimeout(()=>sent('whatsapp'),400);return}
+  if(b.id==='copyQ'){if(!valid())return;navigator.clipboard.writeText(quoteText()).then(()=>{b.textContent=t('copied')+CFG.email;setTimeout(()=>sent('email'),1600)},()=>{b.textContent=t('copyFail')});return}
+  if('new' in b.dataset){carts[brand]={};form.notes='';refresh();closeSheet();return}
+  if('close' in b.dataset||b.id==='shClose'){closeSheet();return}
+  if(b.id==='openQuote'||b.id==='barBtn'){openQuote();return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.dataset.q){const s=e.target.dataset.q;const v=parseInt(e.target.value.replace(/\D/g,''),10);if(v>0)carts[bySku[s].b][s]=v;renderBar();save();syncWa();return}
+  if(e.target.closest('#shBody'))syncWa();
+});
+document.addEventListener('change',e=>{if(e.target.closest('#shBody')){syncWa();$('err')&&($('err').textContent='')}});
+$('scrim').addEventListener('click',closeSheet);
+addEventListener('resize',()=>{clearTimeout(window.__fit);window.__fit=setTimeout(fitViewer,120)});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if($('sheet').classList.contains('on')){closeSheet();return}
+  if($('top').classList.contains('searching')){clearQuery();closeSearch();$('srchBtn').focus();return}
+  if(document.activeElement===$('q')&&$('q').value) clearQuery();
+});
+$('q').addEventListener('input',()=>{
+  const was=query; query=$('q').value.trim();
+  $('srch').classList.toggle('has',!!$('q').value);
+  if(query&&cat!=='all') cat='all';
+  renderNav(); filterGrid();
+  if(query&&!was) toCatalog();
+});
+$('srch').addEventListener('submit',e=>{e.preventDefault();$('q').blur();toCatalog()});
+$('srchBtn').addEventListener('click',()=>{if($('top').classList.contains('searching')){clearQuery();closeSearch()}else openSearch()});
+$('qClr').addEventListener('click',()=>{clearQuery();if(MOB.matches)closeSearch();else $('q').focus()});
+MOB.addEventListener('change',()=>{if(!MOB.matches)closeSearch()});
+$('navi').addEventListener('scroll',navFade,{passive:true});
+addEventListener('resize',navFade);
+applyStatic(); buildNav(); refresh();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(navFade);
+}
+</script>
+</body>
+</html>
