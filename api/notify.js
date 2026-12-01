@@ -241,10 +241,11 @@ async function email(msg) {
 // Gmail / Google Workspace over SMTP: the alert comes from that account, no DNS changes needed
 async function gmail(msg) {
   const nodemailer = require('nodemailer');
-  const user = process.env.SMTP_USER;
+  const user = (process.env.SMTP_USER || '').trim();
   const t = nodemailer.createTransport({
     host: process.env.SMTP_HOST || 'smtp.gmail.com', port: 465, secure: true,
-    auth: { user, pass: process.env.SMTP_PASS },
+    // Google shows the app password as 4 groups of 4 letters; accept it pasted with spaces
+    auth: { user, pass: (process.env.SMTP_PASS || '').replace(/\s+/g, '') },
     connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000,
   });
   await t.sendMail({
