@@ -1,6 +1,6 @@
 // Printable quote PDF (pdf-lib only). Used by /quote.pdf (api/quote.js) and attached to the quote alert (api/notify.js).
 // The quote travels inside the link itself (?d=base64url JSON), so nothing is stored anywhere.
-//   { v:1, b:'wh'|'rca', i:[[SKU, qty], ...], n:name, c:company, k:country, o:notes, t:link name, l:lang, d:ISO date }
+//   { v:1, b:'wh'|'rca', i:[[SKU, qty], ...], n:name, c:company, k:country, w:WhatsApp, e:email, o:notes, t:link name, l:lang, d:ISO date }
 // Barcode and master-carton columns appear only when _catalog.json carries `bc` / `mc` for the models in the quote.
 
 const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
@@ -18,11 +18,13 @@ const REP = { name: 'Mr. Kuzman', wa: 'WhatsApp +507 6070-0844', email: 'kuzman@
 const clip = (s, n = 120) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 // own copy of the bytes: small Buffers live inside Node's shared pool, and pdf-lib ignores their byteOffset
 const bytes = (b64) => Uint8Array.from(Buffer.from(b64, 'base64'));
+const phone = (s) => clip(String(s ?? '').replace(/[^\d+()\-.\s]/g, ''), 30);
+const mail = (s) => { const v = clip(s, 120); return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(v) ? v : ''; };
 
 /* ---------- the link payload ---------- */
 
 function encode(q) {
-  const o = { v: 1, b: q.b, i: q.items, n: q.name, c: q.company, k: q.country, o: q.notes, t: q.client, l: q.lang, d: q.at };
+  const o = { v: 1, b: q.b, i: q.items, n: q.name, c: q.company, k: q.country, w: q.whatsapp, e: q.email, o: q.notes, t: q.client, l: q.lang, d: q.at };
   return Buffer.from(JSON.stringify(o), 'utf8').toString('base64url');
 }
 
@@ -47,10 +49,12 @@ function normalize(raw) {
   }
   if (!items.length) return null;
   const f = raw.form && typeof raw.form === 'object' ? raw.form : {};
+  const who = raw.who && typeof raw.who === 'object' ? raw.who : {};
   const at = new Date(raw.d || raw.at || Date.now());
   return {
     b, items,
     name: clip(raw.n ?? f.name), company: clip(raw.c ?? f.company), country: clip(raw.k ?? f.country, 60),
+    whatsapp: phone(raw.w ?? (f.whatsapp || who.whatsapp)), email: mail(raw.e ?? (f.email || who.email)),
     notes: clip(raw.o ?? f.notes, 600), client: clip(raw.t ?? raw.client, 80), lang: clip(raw.l ?? raw.lang, 5),
     at: isNaN(at) ? new Date().toISOString() : at.toISOString(),
   };
@@ -174,7 +178,7 @@ async function buildPdf(q) {
   text(page, q.company || q.name || '—', M, y, 13, FB);
   text(page, REP.name, W / 2 + 24, y, 11, FB);
   y -= 14;
-  const left = [q.company && q.name ? q.name : '', q.country].filter(Boolean);
+  const left = [q.company && q.name ? q.name : '', q.country, q.whatsapp ? `WhatsApp ${q.whatsapp}` : '', q.email].filter(Boolean);
   const rightCol = [REP.wa, REP.email];
   for (let k = 0; k < Math.max(left.length, rightCol.length); k++) {
     if (left[k]) text(page, left[k], M, y, 10, F, INK);

@@ -4,6 +4,8 @@
 //   open     the client opened the catalog (at most once every 30 min per client)
 //   summary  what the client looked at, sent when they leave the page
 //   quote    the client sent a quote by WhatsApp or email
+// Every event carries the client's details from the welcome screen (name, company, country, WhatsApp, email);
+// they show as a contact card on top of each alert, and a reply goes straight to the client's email.
 // Each one becomes an email. WhatsApp alerts will come through JoeyBot (WhatsApp Cloud API) once its number is live.
 //
 // Email goes out through the first sender that is configured (no domain / DNS needed for Gmail):
@@ -34,6 +36,21 @@ const REGION = new Intl.DisplayNames(['es'], { type: 'region' });
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clip = (s, n = 120) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const known = (sku) => Object.prototype.hasOwnProperty.call(CATALOG, sku);
+const MAIL_RX = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
+const phone = (s) => clip(String(s ?? '').replace(/[^\d+()\-.\s]/g, ''), 30);
+const mail = (s) => { const v = clip(s, 120); return MAIL_RX.test(v) ? v : ''; };
+
+// the client's details: from the catalog's welcome screen (ev.who), updated by the quote form (ev.form)
+function contactOf(ev) {
+  const w = ev.who && typeof ev.who === 'object' ? ev.who : {};
+  const f = ev.form && typeof ev.form === 'object' ? ev.form : {};
+  const c = {
+    name: clip(f.name || w.name, 80), company: clip(f.company || w.company, 80), country: clip(f.country || w.country, 60),
+    whatsapp: phone(f.whatsapp || w.whatsapp), email: mail(f.email || w.email),
+  };
+  c.waDigits = c.whatsapp.replace(/\D/g, '');
+  return c;
+}
 
 function when(d = new Date()) {
   return d.toLocaleString('es-PA', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -120,11 +137,36 @@ ${tip ? `<tr><td style="padding:6px 28px 24px"><div style="background:#f9fafb;bo
 </td></tr></table></body></html>`;
 }
 
+function contactCard(c) {
+  if (!c.name && !c.company && !c.whatsapp && !c.email) return '';
+  const sub = [c.company, c.country].filter(Boolean).map(esc).join(' · ');
+  const btn = (href, label, bg) => `<a href="${esc(href)}" style="display:inline-block;margin:12px 8px 0 0;background:${bg};color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;padding:9px 14px;border-radius:6px">${label}</a>`;
+  const lines = [c.whatsapp ? `WhatsApp: <b>${esc(c.whatsapp)}</b>` : '', c.email ? `Correo: <a href="mailto:${esc(c.email)}" style="color:#111827">${esc(c.email)}</a>` : ''].filter(Boolean);
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:2px 0 14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px"><tr><td style="padding:14px 16px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#6b7280;text-transform:uppercase">Cliente</div>
+<div style="margin-top:4px;font-size:16px;font-weight:700;color:#111827">${esc(c.name || c.company)}</div>
+${sub ? `<div style="font-size:13px;color:#374151;margin-top:2px">${sub}</div>` : ''}
+${lines.length ? `<div style="font-size:13px;color:#374151;margin-top:8px;line-height:1.6">${lines.join('<br>')}</div>` : ''}
+${c.waDigits.length >= 7 ? btn(`https://wa.me/${c.waDigits}`, 'Escribirle por WhatsApp', '#1c8c4c') : ''}${c.email ? btn(`mailto:${c.email}`, 'Responder por correo', '#111827') : ''}
+</td></tr></table>`;
+}
+
+function contactText(c) {
+  return [
+    [c.name, c.company, c.country].filter(Boolean).join(' · '),
+    c.whatsapp ? `WhatsApp: ${c.whatsapp}` : '', c.email ? `Correo: ${c.email}` : '',
+  ].filter(Boolean).join('\n');
+}
+
 /* ---------- the three alerts ---------- */
 
 function build(ev, ctx) {
-  const who = ev.client || 'Alguien con el link general';
-  const whoHtml = `<b>${esc(who)}</b>`;
+  const c = contactOf(ev);
+  const name = c.name || ev.client || 'Alguien con el link general';
+  const who = c.name && c.company ? `${c.name} (${c.company})` : name;
+  const whoHtml = `<b>${esc(name)}</b>`;
+  const card = contactCard(c);
+  const ctext = contactText(c);
   const at = when();
 
   if (ev.type === 'open') {
@@ -134,7 +176,7 @@ function build(ev, ctx) {
       html: page({
         eyebrow: 'Catálogo abierto',
         title: `${whoHtml} abrió el catálogo`,
-        body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows([
+        body: `${card}<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows([
           ['Entró a', b === 'all' ? esc(BRAND.all) : pill(b)],
           ['Cuándo', esc(at)],
           ['Desde', esc([ctx.place, ctx.device].filter(Boolean).join(' · '))],
@@ -142,7 +184,7 @@ function build(ev, ctx) {
         ])}</table>`,
         tip: 'Cuando cierre el catálogo te llega otro aviso con los modelos que vio.',
       }),
-      text: `${who} abrió el catálogo (${BRAND[b]}).\nCuándo: ${at}\nDesde: ${[ctx.place, ctx.device].filter(Boolean).join(' · ')}`,
+      text: `${who} abrió el catálogo (${BRAND[b]}).\n${ctext ? ctext + '\n' : ''}Cuándo: ${at}\nDesde: ${[ctx.place, ctx.device].filter(Boolean).join(' · ')}`,
       wa: `👀 ${who} abrió el catálogo (${b === 'all' ? 'inicio' : BRAND[b]})${ctx.place ? ' · ' + ctx.place : ''}`,
     };
   }
@@ -164,7 +206,7 @@ function build(ev, ctx) {
       html: page({
         eyebrow: 'Resumen de la visita',
         title: `${whoHtml} ${esc(head)}`,
-        body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${models(items.map(({ sku, n }) => ({
+        body: `${card}<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${models(items.map(({ sku, n }) => ({
           sku,
           note: [n > 1 ? `${n} veces` : n === 1 ? '1 vez' : '', likes.includes(sku) ? '<span style="color:#ba0c2f">♥ favorito</span>' : ''].filter(Boolean).join(' · '),
         })), ctx.base)}</table>
@@ -175,7 +217,7 @@ function build(ev, ctx) {
         ])}</table>`,
         tip: likes.length ? 'Los favoritos son los modelos que más le interesaron: buen punto de partida para escribirle.' : '',
       }),
-      text: `${who} ${head}:\n` + items.map(({ sku, n }) => `• ${sku} — ${CATALOG[sku].name}${n > 1 ? ` (${n} veces)` : ''}${likes.includes(sku) ? ' ♥' : ''}`).join('\n') + `\nTiempo: ${minutes(ev.secs)}`,
+      text: `${who} ${head}:\n${ctext ? ctext + '\n\n' : ''}` + items.map(({ sku, n }) => `• ${sku} — ${CATALOG[sku].name}${n > 1 ? ` (${n} veces)` : ''}${likes.includes(sku) ? ' ♥' : ''}`).join('\n') + `\nTiempo: ${minutes(ev.secs)}`,
       wa: `📋 ${who} ${head}: ${items.slice(0, 8).map((i) => i.sku + (likes.includes(i.sku) ? ' ♥' : '')).join(', ')}${items.length > 8 ? '…' : ''}`,
     };
   }
@@ -194,19 +236,15 @@ function build(ev, ctx) {
       html: page({
         eyebrow: 'Pedido de cotización',
         title: `<b>${esc(company)}</b> pidió cotización`,
-        body: `<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${models(items.map(([sku, q]) => {
+        body: `${card}<table role="presentation" width="100%" cellspacing="0" cellpadding="0">${models(items.map(([sku, q]) => {
           const mc = CATALOG[sku].mc > 1 ? CATALOG[sku].mc : 0;
           return { sku, note: `<b>${q}</b> ${q === 1 ? 'unidad' : 'unidades'}` + (mc ? `<br><span style="color:#6b7280;font-size:12px">${Math.ceil(q / mc)} ${Math.ceil(q / mc) === 1 ? 'caja' : 'cajas'} × ${mc}</span>` : '') };
         }), ctx.base)}
 <tr><td></td><td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#6b7280">${items.length} ${items.length === 1 ? 'modelo' : 'modelos'}</td><td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;font-size:14px;color:#111827"><b>${units}</b> en total</td></tr></table>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:6px">${rows([
           ['Marca', b ? pill(b) : ''],
-          ['Nombre', esc(clip(f.name))],
-          ['Empresa', esc(clip(f.company))],
-          ['País', esc(clip(f.country, 60))],
           ['Notas', esc(clip(f.notes, 500))],
           ['Enviada por', via === 'email' ? 'Correo (la copió para enviártela)' : 'WhatsApp'],
-          ['Link', ev.client ? esc(ev.client) : 'Link general'],
           ['Cuándo', esc(at)],
           ['PDF', ctx.pdfUrl ? `<a href="${esc(ctx.pdfUrl)}" style="color:#111827;font-weight:700">Abrir para imprimir</a> · también va adjunto` : ''],
         ])}</table>`,
@@ -215,7 +253,7 @@ function build(ev, ctx) {
           : 'El cliente te la mandó por WhatsApp desde su teléfono: búscala en tus chats. El PDF adjunto está listo para imprimir.',
       }),
       text: `Cotización de ${company}${b ? ` (${BRAND[b]})` : ''}:\n` + items.map(([s, q]) => `• ${q} × ${s} — ${CATALOG[s].name}`).join('\n') +
-        `\nNombre: ${clip(f.name)}\nEmpresa: ${clip(f.company)}\nPaís: ${clip(f.country, 60)}` + (f.notes ? `\nNotas: ${clip(f.notes, 500)}` : ''),
+        `\n\n${ctext}` + (f.notes ? `\nNotas: ${clip(f.notes, 500)}` : ''),
       wa: `🧾 Cotización de ${company}${b ? ` (${BRAND[b]})` : ''}: ${items.map(([s, q]) => `${q}× ${s}`).join(', ')}`,
     };
   }
@@ -231,7 +269,7 @@ async function email(msg) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM, to: TO, ...(CC.length ? { cc: CC } : {}), subject: msg.subject, html: msg.html, text: msg.text,
+    body: JSON.stringify({ from: FROM, to: TO, ...(CC.length ? { cc: CC } : {}), ...(msg.replyTo ? { reply_to: msg.replyTo } : {}), subject: msg.subject, html: msg.html, text: msg.text,
       ...(msg.attachments ? { attachments: msg.attachments } : {}) }),
     signal: AbortSignal.timeout(8000),
   });
@@ -249,7 +287,7 @@ async function gmail(msg) {
     connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000,
   });
   await t.sendMail({
-    from: { name: 'Catálogo de Audio', address: user }, to: TO, ...(CC.length ? { cc: CC } : {}),
+    from: { name: 'Catálogo de Audio', address: user }, to: TO, ...(CC.length ? { cc: CC } : {}), ...(msg.replyTo ? { replyTo: msg.replyTo } : {}),
     subject: msg.subject, html: msg.html, text: msg.text,
     attachments: (msg.attachments || []).map((a) => ({ filename: a.filename, content: a.content, encoding: 'base64', contentType: 'application/pdf' })),
   });
@@ -270,6 +308,8 @@ module.exports = async function handler(req, res) {
   const q = ev.type === 'quote' ? QUOTE.normalize(ev) : null;
   const msg = build(ev, { place: place(h), device: device(h['user-agent']), base, pdfUrl: q ? `${base}/quote.pdf?d=${QUOTE.encode(q)}` : '' });
   if (!msg) return res.status(204).end();
+  const replyTo = contactOf(ev).email;
+  if (replyTo) msg.replyTo = replyTo;
   if (q) {
     try { msg.attachments = [{ filename: QUOTE.fileName(q), content: Buffer.from(await QUOTE.buildPdf(q)).toString('base64') }]; }
     catch (e) { console.log(JSON.stringify({ pdf: 'error', message: e.message })); }
